@@ -41,7 +41,7 @@
  .stats{gap:6px;margin:6px 0 12px}.stat{padding:8px}.stat span{font-size:10px}
 }
 @media(max-width:350px){.mobileNav24 button{font-size:9px}.rosterMetrics24>div{gap:3px}.rosterMetrics24 small{font-size:9px}}
-.preseason25 .prepLinks25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.prepLinks25 button{text-align:left;font-size:13px;min-width:0;padding:10px}.prepLinks25 small{display:block;font-weight:400;margin-top:3px}.schedPanel25 .flex h2{margin:0}.schedMeta25{font-size:12px;color:var(--muted);margin:6px 0 9px}.schedTools25{display:flex;gap:7px;margin-bottom:8px}.schedTools25 button{font-size:12px;padding:7px 10px}.schedRow25{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;min-width:0}.schedInfo25{min-width:0;flex:1}.schedInfo25>small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.schedOpponent25{display:flex;gap:4px;align-items:center;margin-top:3px;min-width:0}.schedOpponent25>div{min-width:0}.schedOpponent25 b{overflow-wrap:anywhere;font-size:14px}.schedOpponent25 small{display:block;font-size:10px}.schedResult25{flex:none;padding:7px 6px;font-size:13px;white-space:nowrap}.bye25{padding:6px 0;color:var(--muted);font-size:12px}.postHead25{margin:13px 0 6px}.schedDetails25{border-top:1px solid var(--line);padding:9px 0 0;color:var(--muted);font-size:12px}.schedDetails25 summary{cursor:pointer}@media(max-width:700px){.schedPanel25 .primary{padding:7px 13px}.schedRow25 .tag{font-size:10px}.schedMeta25{font-size:11px}.schedPanel25{padding:12px}}</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span class="tag" style="color:#fff;border-color:#777">V2.5</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><script>
+.preseason25 .prepLinks25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.prepLinks25 button{text-align:left;font-size:13px;min-width:0;padding:10px}.prepLinks25 small{display:block;font-weight:400;margin-top:3px}.schedPanel25 .flex h2{margin:0}.schedMeta25{font-size:12px;color:var(--muted);margin:6px 0 9px}.schedTools25{display:flex;gap:7px;margin-bottom:8px}.schedTools25 button{font-size:12px;padding:7px 10px}.schedRow25{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;min-width:0}.schedInfo25{min-width:0;flex:1}.schedInfo25>small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.schedOpponent25{display:flex;gap:4px;align-items:center;margin-top:3px;min-width:0}.schedOpponent25>div{min-width:0}.schedOpponent25 b{overflow-wrap:anywhere;font-size:14px}.schedOpponent25 small{display:block;font-size:10px}.schedResult25{flex:none;padding:7px 6px;font-size:13px;white-space:nowrap}.bye25{padding:6px 0;color:var(--muted);font-size:12px}.postHead25{margin:13px 0 6px}.schedDetails25{border-top:1px solid var(--line);padding:9px 0 0;color:var(--muted);font-size:12px}.schedDetails25 summary{cursor:pointer}@media(max-width:700px){.schedPanel25 .primary{padding:7px 13px}.schedRow25 .tag{font-size:10px}.schedMeta25{font-size:11px}.schedPanel25{padding:12px}}</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span class="tag" style="color:#fff;border-color:#777">V2.6</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><script>
 'use strict';
 const DATA={
 '3A':[['Morgan',.690,8,2],['Juab',.666,8,2],['Logan',.651,8,2],['Grantsville',.614,6,4],['Richfield',.592,8,2],['Canyon View',.557,7,3],['Ogden',.528,6,4],['North Sanpete',.526,6,4],['Cedar',.491,5,5],['Union',.392,3,6],['Manti',.382,2,8],['Carbon',.312,1,9],['Ben Lomond',.306,1,9]],
@@ -511,7 +511,7 @@ function regionsPage(){
 const nextYear14=nextYear;
 nextYear=function(){const yr=S.year;nextYear14();if(S.year!==yr&&Object.keys(S.pendingRegions||{}).length){commitRegions();createSchedule();refresh()}};
 const previousSettings14=settingsPage;
-settingsPage=function(){return previousSettings14().replace('Class champions','Class semifinalists').replace('Class finalists','Class semifinalists').replace(/<select onchange="setCup\(this.value\)">[\s\S]*?<\/select>/,'<select onchange="setCup(this.value)"><option '+(S.settings.cup==='Off'?'selected':'')+'>Off</option><option '+(S.settings.cup!=='Off'?'selected':'')+'>Class semifinalists</option></select>')+'<section class="panel"><h2>Regular season and regions</h2><p>Exactly 10 regular-season games per school. Regions can have up to 11 schools, and alignments must allow a balanced schedule.</p><button onclick="goto(\'Regions\')">Edit regions</button></section>'};
+settingsPage=function(){return previousSettings14().replace('Class champions','Class semifinalists').replace('Class finalists','Class semifinalists').replace(/<select onchange="setCup\(this.value\)">[\s\S]*?<\/select>/,'<select onchange="setCup(this.value)"><option '+(S.settings.cup==='Off'?'selected':'')+'>Off</option><option '+(S.settings.cup!=='Off'?'selected':'')+'>Class semifinalists</option></select>')+'<section class="panel"><h2>Regular season and regions</h2><p>Exactly 10 regular-season games and one bye per school over 11 weeks. Regions can have up to 11 schools.</p><button onclick="goto(\'Regions\')">Edit regions</button></section>'};
 setCup=function(v){settingsInit();if(!['Off','Class semifinalists'].includes(v))return;S.settings.cup=v;refresh()};
 const previousPrepareCup14=prepareCup;
 prepareCup=function(){
@@ -845,7 +845,7 @@ function alignClear19(){alignInit19();alignDraft19=Object.fromEntries(Object.val
 function alignCommit19(){
  alignInit19();const counts=alignCounts19();
  if(Object.values(counts).some(n=>n<4)){alert('Every classification needs at least four schools. Adjust the draft first.');return false}
- const now=S.phase==='regular'&&S.week===0;
+ const now=preseason25();
  if(!confirm(now?'Apply realignment and regenerate the preseason schedule?':'Queue this realignment for next season?'))return false;
  S.pendingClasses={};S.pendingRegions={};
  for(const [n,d] of Object.entries(alignDraft19)){
@@ -858,7 +858,7 @@ function alignCommit19(){
 }
 function alignPage19(){
  alignInit19();const counts=alignCounts19(),changes=alignChanges19(),valid=Object.values(counts).every(n=>n>=4);
- const now=S.phase==='regular'&&S.week===0;
+ const now=preseason25();
  const names=Object.keys(S.world).sort((a,b)=>a.localeCompare(b));
  const sel=alignSelected19;
  const movePanel=sel?'<div class="alignSelection19"><b>Moving '+esc(sel)+'</b><div class="flex"><select id="alignDestination19" aria-label="Destination region">'+CLASSES.flatMap(cls=>[1,2,3,4,5,6].map(i=>'<option value="'+cls+'|'+i+'">'+esc(cls+' · '+regionLabel16(cls,i))+'</option>')).join('')+'</select><button class="primary" onclick="const [c,r]=document.getElementById(\'alignDestination19\').value.split(\'|\');alignMove19(alignSelected19,c,r)">Move</button><button onclick="alignSelected19=null;alignRedraw19()">Cancel</button></div></div>':'';
@@ -1119,7 +1119,7 @@ function simpleEditor22(){
  return '<section class="panel"><div class="flex spread"><h2>Edit schedule</h2><span class="tag">10 / 10 games</span></div><p>Choose a different opponent or switch home/away for nonregion games. Region games are locked.</p><label>School</label><select onchange="editSchool21=this.value;editGame21=null;render()">'+Object.keys(S.world).sort().map(n=>'<option value="'+esc(n)+'" '+(n===editSchool21?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select><div class="flex" style="margin:12px 0"><button class="primary" onclick="commitEdit21()" '+(!editLog21.length?'disabled':'')+'>Save changes</button><button onclick="closeEditor22()">Done</button></div>'+ (editError21?'<p class="loss">'+esc(editError21)+'</p>':'')+(editLog21.length?'<p class="small muted">'+esc(editLog21.at(-1))+'</p>':'')+'</section><section class="panel">'+list.map(x=>{
  const g=x.g,home=g.home===editSchool21,n=home?g.away:g.home,opts=swapOptions21(x);
  return '<div class="rowcard"><div class="flex spread"><div><small>WEEK '+(x.w+1)+' · '+(g.region?'REGION · LOCKED':'NONREGION')+'</small><br><b>'+ (home?'vs ':'at ')+schoolName23(n)+'</b></div>'+(g.region?'🔒':'<button data-key="'+x.key+'" onclick="selectFlip22(this.dataset.key)" title="Switch home and away">'+(home?'Home':'Away')+' ↔</button>')+'</div>'+(!g.region?'<select aria-label="Change opponent for week '+(x.w+1)+'" data-key="'+x.key+'" onchange="selectSwap22(this.dataset.key,this.value)" '+(!opts.length?'disabled':'')+'><option value="">'+(opts.length?'Change opponent…':'No available replacement')+'</option>'+opts.map(o=>'<option value="'+esc(o.n)+'">'+esc(o.n)+' · '+esc(S.world[o.n].cls)+'</option>').join('')+'</select>':'')+'</div>'
- }).join('')+'<p class="small muted">Opponent changes automatically swap another nonregion game. Dates may shift to an available week; locked region games stay untouched. A full round-robin may have no replacement opponents.</p></section>'
+ }).join('')+'<p class="small muted">Opponent changes automatically swap another nonregion game. Swaps occur in the same week. Region games and bye weeks stay locked. A full round-robin may have no replacement opponents.</p></section>'
 }
 scheduleEditor21=function(){return canEdit21()?simpleEditor22():'<section class="panel"><h2>Schedule locked</h2><p>'+esc(S.scheduleError22||'Edit nonregion games before Week 1.')+'</p><button onclick="goto(\'Schedule\')">Back to schedule</button></section>'};
 const oldSchedule22=schedule;
@@ -1193,7 +1193,7 @@ const roster25=roster;
 roster=function(){
  let html=roster25();const mark='<section class="panel"><h2>School tryouts</h2>',i=html.indexOf(mark);if(i<0)return html;
  let tryouts=html.slice(i),depth=html.slice(0,i);
- if(S.phase==='regular'&&S.week===0){
+ if(preseason25()){
   tryouts=tryouts.replace('<h2>School tryouts</h2>','<div class="flex spread"><h2>Preseason tryouts</h2><span class="tag">'+S.invited+'/2 invited</span></div>').replace('Invite up to two eligible freshmen from within your own school before Week 1. No outside recruiting. '+S.invited+'/2 used.','Invite up to two freshmen from your school before Week 1.');
   return tryouts+depth
  }
@@ -1220,8 +1220,98 @@ schedule=function(){
   return row(g,'Week '+(w+1),results[i],i)
  }).join('');
  const postseason=results.map((g,i)=>({g,i})).filter(x=>x.g.kind==='playoff'||x.g.kind==='cup');
- return '<section class="panel schedPanel25"><div class="flex spread"><h2>'+S.year+' schedule</h2>'+(canEdit21()?'<button class="primary" onclick="openEditor22()">Edit</button>':'')+'</div><p class="schedMeta25">'+count+' regular-season games · '+region+' region · '+S.rounds.length+' weeks</p><div class="schedTools25"><button onclick="goBoxes17()">Game Center</button>'+(canEdit21()?'<button onclick="if(confirm(\'Regenerate your entire preseason schedule?\'))reroll()">Regenerate</button>':'')+'</div>'+rows+(postseason.length?'<h3 class="postHead25">Postseason</h3>'+postseason.map(({g,i})=>row(g,g.stage||'Postseason',g,i)).join(''):'')+'<details class="schedDetails25"><summary>Schedule rules</summary><p>Exactly 10 regular-season games under current rules. Region matchups are locked. Edit nonregion games before Week 1. Playoffs and Champions Cup games are additional. Earlier seasons retain their original schedules.</p></details></section>'
+ return '<section class="panel schedPanel25"><div class="flex spread"><h2>'+S.year+' schedule</h2>'+(canEdit21()?'<button class="primary" onclick="openEditor22()">Edit</button>':'')+'</div><p class="schedMeta25">'+count+' regular-season games · '+region+' region · '+S.rounds.length+' weeks</p><div class="schedTools25"><button onclick="goBoxes17()">Game Center</button>'+(canEdit21()?'<button onclick="if(confirm(\'Regenerate your entire preseason schedule?\'))reroll()">Regenerate</button>':'')+'</div>'+rows+(postseason.length?'<h3 class="postHead25">Postseason</h3>'+postseason.map(({g,i})=>row(g,g.stage||'Postseason',g,i)).join(''):'')+'<details class="schedDetails25"><summary>Schedule rules</summary><p>Exactly 10 regular-season games in 11 weeks, with one bye. Region matchups and bye weeks are locked. Edit nonregion games during preseason. Playoffs and Champions Cup games are additional. Earlier seasons retain their original schedules.</p></details></section>'
 };
+
+
+/* V2.6 — eleven-week regular season, one permanent bye */
+function colorWeeks26(edges,seed){
+ const names=[...new Set(edges.flatMap(g=>[g.home,g.away]))],idx=Object.fromEntries(names.map((n,i)=>[n,i]));
+ const endpoints=edges.map(g=>[idx[g.home],idx[g.away]]),rand=random17(String(seed)+'|calendar26');
+ const pickLocal=xs=>xs[Math.floor(rand()*xs.length)];
+ const shuffleLocal=xs=>{xs=[...xs];for(let i=xs.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs};
+ for(let attempt=0;attempt<20;attempt++){
+  const counts=names.map(()=>new Int16Array(11)),colors=new Int8Array(edges.length).fill(-1);
+  const set=(i,k)=>{const [a,b]=endpoints[i],old=colors[i];if(old>=0){counts[a][old]--;counts[b][old]--}colors[i]=k;counts[a][k]++;counts[b][k]++};
+  for(const i of shuffleLocal(endpoints.map((_,i)=>i))){
+   const [a,b]=endpoints[i],options=Array.from({length:11},(_,k)=>k);
+   const min=Math.min(...options.map(k=>counts[a][k]+counts[b][k]));set(i,pickLocal(options.filter(k=>counts[a][k]+counts[b][k]===min)))
+  }
+  for(let step=0;step<5000;step++){
+   const conflicts=[];for(let i=0;i<edges.length;i++){const [a,b]=endpoints[i],k=colors[i];if(counts[a][k]>1||counts[b][k]>1)conflicts.push(i)}
+   if(!conflicts.length){const weeks=Array.from({length:11},()=>[]);edges.forEach((g,i)=>weeks[colors[i]].push(g));return weeks}
+   const i=pickLocal(conflicts),[a,b]=endpoints[i],old=colors[i],options=Array.from({length:11},(_,k)=>k).filter(k=>k!==old);
+   const min=Math.min(...options.map(k=>counts[a][k]+counts[b][k]));const best=options.filter(k=>counts[a][k]+counts[b][k]===min);
+   set(i,pickLocal(rand()<.035?options:best))
+  }
+ }
+ return null
+}
+const alignment26=alignmentError22;
+alignmentError22=function(map){
+ const error=alignment26(map);if(error)return error;
+ for(const eight of [false,true]){const n=Object.values(map).filter(t=>(t.cls==='8-player')===eight).length;if(n%2&&n<11)return 'An odd-sized football format needs at least 11 schools for ten games in eleven weeks. Use an even number or at least 11 schools.'}
+ return ''
+};
+const build26=buildStatewide;
+buildStatewide=function(){
+ for(let attempt=0;attempt<12;attempt++){
+  const plan=build26(),edges=plan.weeks.flat(),weeks=colorWeeks26(edges,S.seed+'|'+attempt);
+  if(weeks)return {weeks:weeks.sort((a,b)=>(a.filter(g=>g.region).length/Math.max(1,a.length))-(b.filter(g=>g.region).length/Math.max(1,b.length))),degrees:plan.degrees}
+ }
+ throw Error('Could not fit this alignment into eleven weeks. Adjust regions or try again.')
+};
+const create26=createSchedule;
+createSchedule=function(){
+ try{create26();if(!S.scheduleError22)S.calendar26=true}
+ catch(e){S.scheduleError22=String(e.message||e);S.calendar26=false}
+};
+const validate26=validateSchedule21;
+validateSchedule21=function(rounds){const v=validate26(rounds);if(v.error)return v;if(rounds.length!==11)return {error:'The regular season must have exactly 11 weeks, including one bye.'};return v};
+const migrate26=upgradeSchedule14;
+upgradeSchedule14=function(){
+ if(!S||S.phase!=='regular'||S.week!==0){migrate26();return}
+ if(S.calendar26)return;
+ // Preserve already-played seasons. Preseason migration keeps opponents and venues when possible.
+ regionInit();if(S.scheduleVersion===14&&validate26(S.rounds).counts){
+  if(S.rounds.length===11){S.calendar26=true;S.exactSchedule22=true;return}
+  const weeks=colorWeeks26(S.rounds.flat(),S.seed+'|migration|'+S.year);
+  if(weeks){S.rounds=weeks;S.calendar26=true;S.exactSchedule22=true;S.scheduleCounts=validate26(weeks).counts;note('Calendar updated to eleven weeks. Existing opponents and venues preserved.');return}
+ }
+ if(!S.scheduleError22)createSchedule()
+};
+function swapCandidates26(entry){
+ if(!entry||entry.g.region)return [];
+ const a=editSchool21,b=entry.g.home===a?entry.g.away:entry.g.home,all=gamesEdit21(),has=(x,y)=>all.some(({g})=>g.home===x&&g.away===y||g.home===y&&g.away===x);
+ const opts=[];
+ for(const p of all.filter(x=>x.w===entry.w&&x.key!==entry.key&&!x.g.region)){
+  for(const [n,d] of [[p.g.home,p.g.away],[p.g.away,p.g.home]]){
+   if(n===a||n===b||d===a||d===b||format21(a)!==format21(n)||sameRegion22(a,n)||sameRegion22(b,d)||has(a,n)||has(b,d))continue;
+   if(!opts.some(x=>x.n===n))opts.push({n,partner:{...p,other:d}})
+  }
+ }
+ return opts.sort((a,b)=>a.n.localeCompare(b.n))
+}
+swapOptions21=swapCandidates26;
+function byes26(rounds){
+ const names=Object.keys(S.world);
+ return JSON.stringify(names.map(n=>[n,rounds.flatMap((week,w)=>week.some(g=>g.home===n||g.away===n)?[]:[w])]))
+}
+const change26=changeDraft21;
+changeDraft21=function(rounds,msg){if(byes26(rounds)!==byes26(S.rounds))return editMessage21('Bye weeks are locked. Choose another opponent.');return change26(rounds,msg)};
+weekEdit21=function(){return false};
+const edit26=canEdit21;
+canEdit21=function(){return edit26()&&S.calendar26&&preseason25()};
+const reroll26=reroll;
+reroll=function(){if(preseason25())reroll26()};
+const invite26=invite;
+invite=function(id){if(preseason25())invite26(id)};
+const applyNow26=applyNow;
+applyNow=function(){if(preseason25())applyNow26();else alert('Preseason is complete. Classification changes apply next year.')};
+const applyRegion26=applyRegionNow;
+applyRegionNow=function(){if(preseason25())applyRegion26();else alert('Preseason is complete. Region changes apply next year.')};
+const applyNames26=applyNames16;
+applyNames16=function(){if(preseason25())applyNames26();else alert('Preseason is complete. Region names apply next year.')};
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;S=x;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});loadSaved();render();
 </script></body></html>
