@@ -515,10 +515,10 @@ function aiOffseason15(t,prev,year,stats){
  const p=S.balance.profiles[t.name],wp=stats.w/Math.max(1,stats.w+stats.l);
  if(rng()<.18)p.staff=clamp(p.staff+(rng()<.5?-1:1),1,5);
  p.trend=clamp(p.trend*.68+(wp-.5)*2.5+normal()*1.4,-7,7);
- p.program=clamp(p.program*.94+(t.base+5)*.06+p.trend*.13+normal()*1.5,48,94);
+ p.program=clamp(p.program*.91+(t.base+13)*.09+p.trend*.18+normal()*1.7,50,95);
  const cycle=Math.sin((year+p.cycle)*2*Math.PI/7)*4.5+Math.sin((year+p.cycle)*2*Math.PI/4)*2;
  const turnover=normal()*3.6+(rng()<.09?-rand(3,8):0)+(rng()<.08?rand(3,8):0);
- return clamp(round(prev*.42+(p.program+(p.staff-3)*1.5+cycle+turnover)*.58),40,98)
+ return clamp(round(prev*.42+(p.program+3+(p.staff-3)*1.5+cycle+turnover)*.58),40,98)
 }
 const next15=nextYear;
 nextYear=function(){
@@ -529,7 +529,7 @@ nextYear=function(){
  const stats=Object.fromEntries(Object.keys(S.world).map(n=>[n,schoolYear(y,n)]));
  const seniors=S.roster.filter(p=>p.yr===12),starterSeniors=seniors.filter(p=>p.starter).length;
  const wave=normal()*5.5+(rng()<.12?-7:0)+(rng()<.10?7:0);
- const base=clamp(team().base-4+(S.prestige-50)*.075+(S.facilities-1)*.65+wave,39,83);
+ const base=clamp(team().base-7+(S.prestige-50)*.055+(S.facilities-1)*.50+wave,39,83);
  incoming15=base;
  try{next15()}finally{incoming15=null}
  if(S.year===yr)return;
