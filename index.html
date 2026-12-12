@@ -41,7 +41,7 @@
  .stats{gap:6px;margin:6px 0 12px}.stat{padding:8px}.stat span{font-size:10px}
 }
 @media(max-width:350px){.mobileNav24 button{font-size:9px}.rosterMetrics24>div{gap:3px}.rosterMetrics24 small{font-size:9px}}
-.preseason25 .prepLinks25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.prepLinks25 button{text-align:left;font-size:13px;min-width:0;padding:10px}.prepLinks25 small{display:block;font-weight:400;margin-top:3px}.schedPanel25 .flex h2{margin:0}.schedMeta25{font-size:12px;color:var(--muted);margin:6px 0 9px}.schedTools25{display:flex;gap:7px;margin-bottom:8px}.schedTools25 button{font-size:12px;padding:7px 10px}.schedRow25{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;min-width:0}.schedInfo25{min-width:0;flex:1}.schedInfo25>small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.schedOpponent25{display:flex;gap:4px;align-items:center;margin-top:3px;min-width:0}.schedOpponent25>div{min-width:0}.schedOpponent25 b{overflow-wrap:anywhere;font-size:14px}.schedOpponent25 small{display:block;font-size:10px}.schedResult25{flex:none;padding:7px 6px;font-size:13px;white-space:nowrap}.bye25{padding:6px 0;color:var(--muted);font-size:12px}.postHead25{margin:13px 0 6px}.schedDetails25{border-top:1px solid var(--line);padding:9px 0 0;color:var(--muted);font-size:12px}.schedDetails25 summary{cursor:pointer}@media(max-width:700px){.schedPanel25 .primary{padding:7px 13px}.schedRow25 .tag{font-size:10px}.schedMeta25{font-size:11px}.schedPanel25{padding:12px}}</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span class="tag" style="color:#fff;border-color:#777">V2.6</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><script>
+.preseason25 .prepLinks25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.prepLinks25 button{text-align:left;font-size:13px;min-width:0;padding:10px}.prepLinks25 small{display:block;font-weight:400;margin-top:3px}.schedPanel25 .flex h2{margin:0}.schedMeta25{font-size:12px;color:var(--muted);margin:6px 0 9px}.schedTools25{display:flex;gap:7px;margin-bottom:8px}.schedTools25 button{font-size:12px;padding:7px 10px}.schedRow25{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;min-width:0}.schedInfo25{min-width:0;flex:1}.schedInfo25>small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.schedOpponent25{display:flex;gap:4px;align-items:center;margin-top:3px;min-width:0}.schedOpponent25>div{min-width:0}.schedOpponent25 b{overflow-wrap:anywhere;font-size:14px}.schedOpponent25 small{display:block;font-size:10px}.schedResult25{flex:none;padding:7px 6px;font-size:13px;white-space:nowrap}.bye25{padding:6px 0;color:var(--muted);font-size:12px}.postHead25{margin:13px 0 6px}.schedDetails25{border-top:1px solid var(--line);padding:9px 0 0;color:var(--muted);font-size:12px}.schedDetails25 summary{cursor:pointer}@media(max-width:700px){.schedPanel25 .primary{padding:7px 13px}.schedRow25 .tag{font-size:10px}.schedMeta25{font-size:11px}.schedPanel25{padding:12px}}.schedNotice27{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-left:4px solid var(--orange);background:var(--card);border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px}.schedNotice27 button{font-size:12px;padding:8px;flex:none}.schedNotice27 small{font-size:10px}</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span class="tag" style="color:#fff;border-color:#777">V2.7</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><script>
 'use strict';
 const DATA={
 '3A':[['Morgan',.690,8,2],['Juab',.666,8,2],['Logan',.651,8,2],['Grantsville',.614,6,4],['Richfield',.592,8,2],['Canyon View',.557,7,3],['Ogden',.528,6,4],['North Sanpete',.526,6,4],['Cedar',.491,5,5],['Union',.392,3,6],['Manti',.382,2,8],['Carbon',.312,1,9],['Ben Lomond',.306,1,9]],
@@ -1312,6 +1312,70 @@ const applyRegion26=applyRegionNow;
 applyRegionNow=function(){if(preseason25())applyRegion26();else alert('Preseason is complete. Region changes apply next year.')};
 const applyNames26=applyNames16;
 applyNames16=function(){if(preseason25())applyNames26();else alert('Preseason is complete. Region names apply next year.')};
+
+
+/* V2.7 — persistent season schedule and expanded Champions Cup */
+const CUP_MODES27=['Off','Class champions','Class finalists','Class semifinalists','Top 24','Top 32','Everyone'];
+setCup=function(v){settingsInit();if(!CUP_MODES27.includes(v))return;S.settings.cup=v;refresh()};
+const settings27=settingsPage;
+settingsPage=function(){
+ const eligible=Object.values(S.world).filter(t=>S.settings.include8||t.cls!=='8-player').length;
+ const choices=CUP_MODES27.map(v=>'<option value="'+v+'" '+(S.settings.cup===v?'selected':'')+'>'+v+(v==='Top 24'&&eligible<24?' (all '+eligible+')':v==='Top 32'&&eligible<32?' (all '+eligible+')':v==='Everyone'?' ('+eligible+')':'')+'</option>').join('');
+ return settings27().replace(/<select onchange="setCup\(this.value\)">[\s\S]*?<\/select>/,'<select onchange="setCup(this.value)">'+choices+'</select><p class="small muted">Top 24 and Top 32 use final class-season power ratings. Everyone includes all eligible schools; the 8-player checkbox controls eligibility.</p>')
+};
+const prepare27=prepareCup;
+prepareCup=function(){
+ const y=dynastyInit(),rules=S.lockedSettings,mode=rules.cup;
+ if(!['Top 24','Top 32','Everyone'].includes(mode))return prepare27();
+ if(S.phase!=='done'||y.cup||y.coverage!=='full')return;
+ const classes=CLASSES.filter(c=>rules.include8||c!=='8-player');
+ if(!classes.every(c=>y.champions.some(x=>x.cls===c)))return;
+ const pool=Object.keys(y.classes).filter(n=>classes.includes(y.classes[n])).sort((a,b)=>(y.ratingEnd[b]??S.world[b].rating)-(y.ratingEnd[a]??S.world[a].rating)||a.localeCompare(b));
+ const limit=mode==='Everyone'?pool.length:Number(mode.split(' ')[1]),teams=pool.slice(0,limit);
+ y.cup={mode,include8:rules.include8,seeds:Object.fromEntries(teams.map((n,i)=>[n,i+1])),ratings:Object.fromEntries(teams.map(n=>[n,y.ratingEnd[n]??S.world[n].rating])),slots:seedSlots(teams),rounds:[],champion:null}
+};
+const stage27=stageName;
+stageName=function(n){return n===64?'Round of 64':n===32?'Round of 32':stage27(n)};
+function scheduleLink27(){return '<div class="flex" style="margin:0 0 10px"><button onclick="goto(\'Schedule\')">← Season schedule</button></div>'}
+const playoff27=playoffPage;
+playoffPage=function(){return scheduleLink27()+playoff27()};
+const cupPage27=cupPage;
+cupPage=function(){return scheduleLink27()+cupPage27()};
+const advance27=advance;
+advance=function(){
+ if(S.phase==='regular'&&S.week===0&&S.rounds.length){
+  const y=dynastyInit();y.coachCalendar27={school:S.school,weeks:S.rounds.map(w=>{const g=w.find(g=>g.home===S.school||g.away===S.school);return g?{...g}:null})}
+ }
+ return advance27()
+};
+const schedule27=schedule;
+function upcoming27(){
+ if(S.phase==='playoff'){
+  if(S.revealed<Object.keys(S.seeds).length)return '<div class="schedNotice27"><b>State playoff field is ready</b><button class="primary" onclick="goto(\'Playoffs\')">Selection show</button></div>';
+  const g=nextGame();
+  if(g){const n=g.home===S.school?g.away:g.home;return '<div class="schedNotice27"><div><small>'+esc(stageName(S.playoffTeams.length))+'</small><br><b>'+schoolName23(n)+'</b></div><button onclick="goto(\'Playoffs\')">Bracket</button></div>'}
+  return '<div class="schedNotice27"><span>'+(S.playoffTeams.includes(S.school)?'Playoff bye':'No remaining class playoff games')+'</span><button onclick="goto(\'Playoffs\')">Bracket</button></div>'
+ }
+ if(S.phase==='done'&&cupPending()){
+  const cup=currentCup(),i=cup.slots.indexOf(S.school),n=i>=0?cup.slots[i^1]:null;
+  return '<div class="schedNotice27"><div><small>Champions Cup · '+esc(stageName(cup.slots.length))+'</small><br><b>'+(i<0?'No remaining Cup games':n?schoolName23(n):'First-round bye')+'</b></div><button onclick="goto(\'Cup\')">Cup bracket</button></div>'
+ }
+ return ''
+}
+schedule=function(){
+ const y=S.dynasty?.years?.[S.year],original=S.rounds;
+ // Only use archived calendar for rendering if an older save has lost the active regular-season schedule.
+ if((!original||!original.length)&&S.phase!=='regular'){
+  const saved=y?.coachCalendar27;
+  if(saved?.school===S.school)S.rounds=saved.weeks.map(g=>g?[g]:[]);
+  else{const games=(y?games17(y):S.results).filter(g=>g.kind!=='playoff'&&g.kind!=='cup'&&(g.home===S.school||g.away===S.school));const weeks=Math.max(0,...games.map(g=>g.week||0));S.rounds=Array.from({length:weeks},(_,i)=>games.filter(g=>g.week===i+1))}
+ }
+ let html;try{html=schedule27()}finally{S.rounds=original}
+ return upcoming27()+html
+};
+const simOne27=simOne,simSeason27=simSeason;
+simOne=function(){const keep=tab==='Schedule'&&S.phase==='regular';const out=simOne27();if(keep&&S.phase==='playoff'){tab='Schedule';render()}return out};
+simSeason=function(){const keep=tab==='Schedule'&&S.phase==='regular';const out=simSeason27();if(keep&&S.phase==='playoff'){tab='Schedule';render()}return out};
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;S=x;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});loadSaved();render();
 </script></body></html>
