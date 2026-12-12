@@ -70,8 +70,31 @@
 @media(max-width:700px){.newsStory42 h3{font-size:1.25rem}.newsStory42[open] h3{font-size:1.45rem}}
 
 .playbook43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.playbook43 button{text-align:left;min-height:64px;padding:9px;white-space:normal}.playbook43 button small{display:block;font-weight:400;line-height:1.25;margin-top:3px}.down43{font-size:1.45rem;font-weight:800;margin:8px 0}.playResult43{background:#f4ebdc;border-radius:8px;padding:12px;margin:10px 0}.playbook43 button:disabled{opacity:.4}
-</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span id="rusRelease31" class="tag" style="color:#fff;border-color:#777">V4.3</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><!-- RUS_RELEASE_NOTES
-[{"version":"3.1","changes":["Automatic updates through the permanent game link."]},{"version":"3.2","changes":["Statewide archive, school profiles, statistical records and coaching careers."]},{"version":"3.3","changes":["Classification-aware competition, rankings and Champions Cup seeding."]},{"version":"3.4","changes":["Continue Coach and New Coach menu with three independent save slots."]},{"version":"3.4.1","changes":["Alphabetical school selection when starting a career."]},{"version":"3.4.2","changes":["Alphabetical team history directory and opponent records."]},{"version":"3.4.3","changes":["Searchable coaching directory and sortable career and season leaderboards."]},{"version":"3.5","changes":["13-tab team profiles modeled on the RUS basketball site, including rosters, records, opponents, playoffs and coaching history."]},{"version":"3.5.1","changes":["Clickable school names and logos open team profiles throughout the game."]},{"version":"3.5.2","changes":["Update notices now explain what changed, including releases you missed. Automatic updates display a brief recap when you reopen the game."]},{"version":"3.5.3","changes":["Opponent power ratings appear on schedules, including upcoming playoff and Cup matchups. New results preserve the opponent rating at kickoff; older unrecorded ratings are left blank."]},{"version":"3.6","changes":["New visual school picker displays all 42 schools with logos, 2026 records and starting ratings. Filter by classification, search or sort by rating.","Standard starting overall ratings are fixed for each school across new careers; randomly generated rosters are calibrated to the same baseline. Existing saves are unchanged."]},{"version":"3.6.1","changes":["Starting ratings now use full-season 2026 RUS Madden-style opponent-adjusted scoring, power ratings and Elo, including recorded playoff finals. School cards show recorded full-season results. Existing saves are unchanged."]},{"version":"3.6.2","changes":["One statewide team rating everywhere, including school selection, HQ, standings, schedules, school profiles and historical ratings. Individual player OVR remains separate; simulation and existing save data are unchanged."]},{"version":"3.6.3","changes":["Coaching directories, leaderboards and school profiles now display names without the repeated Coach prefix. Existing coaching identities and career records are unchanged."]},{"version":"3.7","changes":["Annual coaching carousel: job reviews, hot seats, firings, job offers, AI turnover and retirement. Coaching records follow the coach when accepting a new job.","School upgrades and players remain with their programs. AI roster depth is generated when taking over a school. Existing saves and historical coaching assignments are preserved."]},{"version":"3.7.1","changes":["Sortable head-to-head records with win percentage, wins, losses, games, average margin and points, plus opponent search. All recorded games include Champions Cup consistently."]},{"version":"3.7.2","changes":["A View bracket shortcut remains visible on HQ throughout the postseason, even after elimination and after the championship. Simulating playoff rounds from HQ now opens the bracket automatically."]},{"version":"3.7.3","changes":["One completed program upgrade per category each preseason. Prepay future levels, use +1 or +5 credit investments, and carry unused credits forward. Existing upgrade progress is preserved."]},{"version":"3.7.4","changes":["Coaches carry 25% of their unspent program credits when changing schools, rounded down. The remaining credits, staff, facilities and invested upgrade progress stay with the former program."]},{"version":"3.8","changes":["Choose a coaching archetype and develop four permanent personal skills to level 10. Earn career XP and skill points through season performance.","Coach skills, prepaid skill progress and all personal points follow the coach. School credits and facilities stay at the school. Existing coordinator levels and unused legacy credits convert to personal progression without changing past results."]},{"version":"3.8.1","changes":["Archetype specialty skills reach level 12 while other skills cap at 10. Specialty upgrades cost 25% less, rounded up.","Performance-based archetype XP bonuses are capped at 40 per season. Existing XP awards, investments, saves and school facilities are preserved."]},{"version":"4.0","changes":["Annual freshman talent cycles, limited preseason transfers, statewide RUS news, dynamic rivalries, coach milestones and awards, opponent scouting, and optional interactive quarter-by-quarter coaching.","Quick simulation and existing career archives remain available. Interactive games commit once through the existing results and statistics engine."]},{"version":"4.0.1","changes":["Mobile action bar and navigation reserve measured space so the bottom of every page can scroll clear of the controls. Game Day buttons stack cleanly on phones.","News wire prioritizes close games, upsets and milestones, with category filters, varied score-based headlines and fewer routine blowouts."]},{"version":"4.1","changes":["Expanded Game Day: drive-by-drive coaching, live clock and possession, field position, fourth-down decisions, timeouts, halftime adjustments, live team statistics and archived drive recaps.","Quick simulation remains available. Existing quarter-mode games can finish using their original controls."]},{"version":"4.2","changes":["Expanded RUS Sports Desk with full game stories, championship recaps, player spotlights, weekly statewide roundups, current Game of the Week previews, milestones and offseason coverage.","Browse articles by season, week, classification, category or search. Articles are generated from archived simulated results and available statistics, without invented quotes."]},{"version":"4.2.1","changes":["Outgoing transfer requests display the player’s current grade, position, overall, potential and starter status. Coaches can approve or decline departures; declined requests keep the player on the roster and remain resolved for that preseason."]},{"version":"4.3","changes":["Optional play-by-play coaching with six offensive plays, seven defensive calls, live downs and distance, first downs, punts, field goals, turnovers, sacks and clock management.","Choose play-by-play or drive mode at kickoff. Simulate a full possession when desired. Existing interactive saves remain supported."]}]
+
+/* V4.4 dedicated game-day layout */
+body:has(#app.gameDay44)>header{display:none}
+#app.gameDay44{padding-top:0;padding-bottom:calc(var(--gameFooter44,66px) + 20px)}
+.gameTop44{position:sticky;top:0;z-index:12;background:var(--paper);padding:5px 0 7px;box-shadow:0 4px 10px #25251f15}
+.gameTop44 .liveScore41{padding:8px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.gameTop44 .liveScore41 strong{font-size:30px}
+.gameTeam44{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:700;line-height:1.15;font-size:12px}
+.gameTeam44 .schoolLogo23{flex:none}
+.gameTop44 .gameMeta44{font-size:11px;text-align:center;line-height:1.3;color:var(--muted);margin:3px 0}
+.gameFooter44{position:fixed;z-index:18;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 12px #25251f12;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center}
+.gameFooter44 button{flex:1;min-width:0;max-width:220px;font-size:12px;padding:10px 5px}
+.field44{width:100%;display:block;border-radius:7px;margin:5px 0 3px}
+.fieldLegend44{font-size:10px;color:var(--muted);display:flex;gap:12px;justify-content:center;margin-bottom:5px}
+.gameDay44 .playbook43{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.gameDay44 .playbook43 button{min-height:45px;text-align:center;font-size:12px;padding:8px 3px;line-height:1.15}
+.gameDay44 .playbook43 button small{display:none}
+.gameDay44 .down43{font-size:1.15rem;margin:3px 0}
+.gameDay44 .playResult43{font-size:13px;padding:7px;margin:5px 0}
+.gameDay44 .panel h2{font-size:1.2rem;margin:7px 0}
+.gameDay44 .panel{padding:11px}
+.gameDay44 .liveLog41{max-height:440px;overflow:auto}
+@media(max-width:700px){.gameTop44{top:0}.gameTop44 .liveScore41 strong{font-size:27px}.gameTeam44 .schoolLogo23{width:24px;height:24px}.gameTop44 .gameTeam44{font-size:11px}.gameDay44 .panel{margin-bottom:8px}.gameDay44 .formgrid{gap:6px}.gameDay44 .gameMeta44{font-size:10px}}
+</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span id="rusRelease31" class="tag" style="color:#fff;border-color:#777">V4.4</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><!-- RUS_RELEASE_NOTES
+[{"version":"3.1","changes":["Automatic updates through the permanent game link."]},{"version":"3.2","changes":["Statewide archive, school profiles, statistical records and coaching careers."]},{"version":"3.3","changes":["Classification-aware competition, rankings and Champions Cup seeding."]},{"version":"3.4","changes":["Continue Coach and New Coach menu with three independent save slots."]},{"version":"3.4.1","changes":["Alphabetical school selection when starting a career."]},{"version":"3.4.2","changes":["Alphabetical team history directory and opponent records."]},{"version":"3.4.3","changes":["Searchable coaching directory and sortable career and season leaderboards."]},{"version":"3.5","changes":["13-tab team profiles modeled on the RUS basketball site, including rosters, records, opponents, playoffs and coaching history."]},{"version":"3.5.1","changes":["Clickable school names and logos open team profiles throughout the game."]},{"version":"3.5.2","changes":["Update notices now explain what changed, including releases you missed. Automatic updates display a brief recap when you reopen the game."]},{"version":"3.5.3","changes":["Opponent power ratings appear on schedules, including upcoming playoff and Cup matchups. New results preserve the opponent rating at kickoff; older unrecorded ratings are left blank."]},{"version":"3.6","changes":["New visual school picker displays all 42 schools with logos, 2026 records and starting ratings. Filter by classification, search or sort by rating.","Standard starting overall ratings are fixed for each school across new careers; randomly generated rosters are calibrated to the same baseline. Existing saves are unchanged."]},{"version":"3.6.1","changes":["Starting ratings now use full-season 2026 RUS Madden-style opponent-adjusted scoring, power ratings and Elo, including recorded playoff finals. School cards show recorded full-season results. Existing saves are unchanged."]},{"version":"3.6.2","changes":["One statewide team rating everywhere, including school selection, HQ, standings, schedules, school profiles and historical ratings. Individual player OVR remains separate; simulation and existing save data are unchanged."]},{"version":"3.6.3","changes":["Coaching directories, leaderboards and school profiles now display names without the repeated Coach prefix. Existing coaching identities and career records are unchanged."]},{"version":"3.7","changes":["Annual coaching carousel: job reviews, hot seats, firings, job offers, AI turnover and retirement. Coaching records follow the coach when accepting a new job.","School upgrades and players remain with their programs. AI roster depth is generated when taking over a school. Existing saves and historical coaching assignments are preserved."]},{"version":"3.7.1","changes":["Sortable head-to-head records with win percentage, wins, losses, games, average margin and points, plus opponent search. All recorded games include Champions Cup consistently."]},{"version":"3.7.2","changes":["A View bracket shortcut remains visible on HQ throughout the postseason, even after elimination and after the championship. Simulating playoff rounds from HQ now opens the bracket automatically."]},{"version":"3.7.3","changes":["One completed program upgrade per category each preseason. Prepay future levels, use +1 or +5 credit investments, and carry unused credits forward. Existing upgrade progress is preserved."]},{"version":"3.7.4","changes":["Coaches carry 25% of their unspent program credits when changing schools, rounded down. The remaining credits, staff, facilities and invested upgrade progress stay with the former program."]},{"version":"3.8","changes":["Choose a coaching archetype and develop four permanent personal skills to level 10. Earn career XP and skill points through season performance.","Coach skills, prepaid skill progress and all personal points follow the coach. School credits and facilities stay at the school. Existing coordinator levels and unused legacy credits convert to personal progression without changing past results."]},{"version":"3.8.1","changes":["Archetype specialty skills reach level 12 while other skills cap at 10. Specialty upgrades cost 25% less, rounded up.","Performance-based archetype XP bonuses are capped at 40 per season. Existing XP awards, investments, saves and school facilities are preserved."]},{"version":"4.0","changes":["Annual freshman talent cycles, limited preseason transfers, statewide RUS news, dynamic rivalries, coach milestones and awards, opponent scouting, and optional interactive quarter-by-quarter coaching.","Quick simulation and existing career archives remain available. Interactive games commit once through the existing results and statistics engine."]},{"version":"4.0.1","changes":["Mobile action bar and navigation reserve measured space so the bottom of every page can scroll clear of the controls. Game Day buttons stack cleanly on phones.","News wire prioritizes close games, upsets and milestones, with category filters, varied score-based headlines and fewer routine blowouts."]},{"version":"4.1","changes":["Expanded Game Day: drive-by-drive coaching, live clock and possession, field position, fourth-down decisions, timeouts, halftime adjustments, live team statistics and archived drive recaps.","Quick simulation remains available. Existing quarter-mode games can finish using their original controls."]},{"version":"4.2","changes":["Expanded RUS Sports Desk with full game stories, championship recaps, player spotlights, weekly statewide roundups, current Game of the Week previews, milestones and offseason coverage.","Browse articles by season, week, classification, category or search. Articles are generated from archived simulated results and available statistics, without invented quotes."]},{"version":"4.2.1","changes":["Outgoing transfer requests display the player’s current grade, position, overall, potential and starter status. Coaches can approve or decline departures; declined requests keep the player on the roster and remain resolved for that preseason."]},{"version":"4.3","changes":["Optional play-by-play coaching with six offensive plays, seven defensive calls, live downs and distance, first downs, punts, field goals, turnovers, sacks and clock management.","Choose play-by-play or drive mode at kickoff. Simulate a full possession when desired. Existing interactive saves remain supported."]},{"version":"4.4","changes":["Dedicated mobile play-by-play screen with persistent compact scoreboard, marked football field, end zones, hash marks, line of scrimmage and first-down marker. Sim drive, sim quarter and save controls.","New play-by-play games track named players on every snap, with live individual statistics committed to official box scores and career totals. Older in-progress games retain their original statistics method."]}]
 END_RUS_RELEASE_NOTES -->
 <script>
 'use strict';
@@ -2900,7 +2923,7 @@ function start43(mode){
  if(!m||mode!=='plays')return;
  m.mode43=true;m.down43=1;m.toGo43=10;m.tempo='Normal';m.driveStart43=m.field;m.plays43=0;m.last43=null;
  m.stats.forEach(s=>Object.assign(s,{snaps:0,first:0,passYds:0,rushYds:0,att:0,cmp:0,sacks:0,ints:0,fumbles:0,third:0,thirdMade:0}));
- refresh();
+ initPlayers44(m);refresh();
 }
 function resetSeries43(m){m.down43=1;m.toGo43=Math.min(10,100-m.field);m.driveStart43=m.field}
 function resetPoss43(m,next){endDrive41(m,next);resetSeries43(m)}
@@ -2953,7 +2976,7 @@ function special43(action,quiet=false){
  if(action==='Punt'){const distance=32+Math.floor(r()*17),next=100-spot-distance<=0?20:clamp(100-spot-distance,1,99);recordPlay43(m,i,liveSide41(m,i)+' punts · '+liveSide41(m,1-i)+' takes over at '+field41(next)+'.','punt');finishPoss43(m,'punt',next)}
  else{
   const distance=117-spot,kickRating=i===u?ratePos('K'):m.ratings[i].overall,prob=clamp(.94-(distance-25)*.018+(kickRating-65)*.003,.08,.97);
-  const made=r()<prob; if(made)addPoints41(m,i,3);recordPlay43(m,i,distance+'-yard field goal '+(made?'is good!':'misses.'),made?'fg':'miss');
+  const made=r()<prob; if(made)addPoints41(m,i,3);recordPlay43(m,i,(kicker44(m,i)?kicker44(m,i).name+' · ':'')+distance+'-yard field goal '+(made?'is good!':'misses.'),made?'fg':'miss');
   if(made)m.stats[i].fg++;
   finishPoss43(m,made?'scored':'miss',made?25:clamp(100-spot+7,20,99));if(made)m.stats[1-i].stops=Math.max(0,m.stats[1-i].stops-1);
  }
@@ -2972,7 +2995,7 @@ function snap43(choice,quiet=false){
  const fit=m.fit,personnel=userOff?(off.includes('run')?(fit.RB+fit.OL)/2:(fit.QB+fit.WR)/2):m.ratings[i].overall;
  const edge=clamp((own.o-opp)*.12+(personnel-own.overall)*.05+bonus,-8,8);
  const run=off.includes('run'),s=m.stats[i],d=m.stats[1-i],oldDown=m.down43,need=m.toGo43,spot=m.field;
- let gain=0,kind='play',detail='',incomplete=false,turnover=false;
+ let gain=0,kind='play',detail='',incomplete=false,turnover=false,sacked=false;
  s.snaps++;m.plays43++;if(oldDown===3)s.third++;if(oldDown===4)s.fourth++;
  if(run){
   const sweep=off==='Sweep run',z=r();
@@ -2982,7 +3005,7 @@ function snap43(choice,quiet=false){
   else detail=gain<0?'Stopped in the backfield.':gain===0?'No gain.':gain+'-yard run.';
  }else{
   const p={'Short pass':[.76,6,5,.014],'Medium pass':[.61,12,10,.024],'Deep pass':[.37,25,18,.045],'Screen':[.79,5,10,.012]}[off],sack=clamp(.045+(def==='Pass rush'?.04:0)-(off==='Screen'?.035:0)-edge*.004,.008,.15);
-  if(r()<sack){gain=-3-Math.floor(r()*7);d.sacks++;detail='Quarterback sacked for a loss of '+(-gain)+'.'}
+  if(r()<sack){sacked=true;gain=-3-Math.floor(r()*7);d.sacks++;detail='Quarterback sacked for a loss of '+(-gain)+'.'}
   else{
    s.att++;if(r()<clamp(p[3]-edge*.0015,.004,.09)){turnover=true;kind='turnover';s.ints++;detail='Intercepted!';gain=0}
    else if(r()<clamp(p[0]+edge*.025,.15,.95)){s.cmp++;gain=Math.round(p[1]+edge*.8+(r()-.5)*2*p[2]);if(off==='Screen'&&r()<.13)gain+=10+Math.floor(r()*16);detail='Completed pass for '+gain+' yards.'}
@@ -2992,7 +3015,7 @@ function snap43(choice,quiet=false){
  gain=clamp(gain,-spot,100-spot);if(run)s.rushYds+=gain;else s.passYds+=gain;s.yards+=gain;
  const tempo=m.timeoutUsed?'Hurry up':m.tempo;m.timeoutUsed=false;
  tick41(m,incomplete||turnover?5+Math.floor(r()*4):tempo==='Hurry up'?11+Math.floor(r()*7):tempo==='Drain clock'?35+Math.floor(r()*5):23+Math.floor(r()*10));
- const label=off+' vs '+def+' — ';
+ const actors=trackSnap44(m,i,off,def,gain,incomplete,turnover,sacked,spot+gain>=100&&!turnover);const label=off+' vs '+def+' — '+(actors?actors+' · ':'');
  if(turnover){recordPlay43(m,i,label+detail,'turnover',gain);finishPoss43(m,'turnover',clamp(100-spot-gain,1,99))}
  else if(spot+gain>=100){if(oldDown===3)s.thirdMade++;if(oldDown===4)s.converted++;addPoints41(m,i,7);recordPlay43(m,i,label+'Touchdown! Extra point good.','td',gain);s.td++;finishPoss43(m,'scored',25);d.stops=Math.max(0,d.stops-1)}
  else if(spot+gain<=0){addPoints41(m,1-i,2);recordPlay43(m,i,label+'Safety! Two points for '+liveSide41(m,1-i)+'.','safety',gain);finishPoss43(m,'safety',35)}
@@ -3037,11 +3060,120 @@ livePage40=function(){
  else if(m.halftime)controls='<h2>Halftime</h2><p>Review the statistics below, then start the second half with your full playbook.</p><button class="primary" onclick="half43()">Start second half</button>';
  else{
   const ord=['','1st','2nd','3rd','4th'],downs=ord[m.down43]+' & '+(100-m.field===m.toGo43?'Goal':m.toGo43),options=off?offense43:defense43;
-  controls='<div class="flex spread"><b>'+esc(liveSide41(m,m.poss))+' ball</b><b>'+field41(m.field)+'</b></div><div class="liveField41"><div class="liveBall41" style="left:'+clamp(m.field,5,95)+'%"></div></div><div class="down43">'+downs+'</div>'+(m.last43?'<div class="playResult43">'+esc(m.last43.text)+'</div>':'')+'<h2>'+(off?'Offensive playbook':'Defensive playbook')+'</h2><div class="playbook43">'+options.map(([name,desc])=>'<button data-play="'+esc(name)+'" onclick="snap43(this.dataset.play)"><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>';
+  controls='<div class="flex spread"><b>'+esc(liveSide41(m,m.poss))+' ball</b><b>'+field41(m.field)+'</b></div>'+fieldSVG44(m)+'<div class="down43">'+downs+'</div>'+(m.last43?'<div class="playResult43">'+esc(m.last43.text)+'</div>':'')+'<h2>'+(off?'Offensive playbook':'Defensive playbook')+'</h2><div class="playbook43">'+options.map(([name,desc])=>'<button data-play="'+esc(name)+'" onclick="snap43(this.dataset.play)"><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>';
   if(off&&m.down43===4)controls+='<h3>Special teams</h3><div class="liveControls41"><button '+(m.ot?'disabled':'')+' onclick="special43(\'Punt\')">Punt</button><button '+(m.field<52?'disabled':'')+' onclick="special43(\'Kick field goal\')">Kick '+(117-m.field)+'-yd field goal</button></div>';
   controls+='<div class="formgrid" style="margin-top:12px"><div><label>Clock tempo</label><select onchange="tempo43(this.value)">'+['Normal','Hurry up','Drain clock'].map(x=>'<option '+(x===m.tempo?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div><label>Timeouts: '+m.timeouts[u]+'</label><button '+(!m.timeouts[u]||m.timeoutUsed||m.ot?'disabled':'')+' onclick="timeout41()">Call timeout</button></div></div><button style="margin-top:8px" onclick="simPoss43()">Simulate rest of possession</button>';
  }
- return '<section class="panel"><div class="eyebrow">Play-by-play · '+S.year+'</div>'+board+'<div style="margin-top:14px">'+controls+'</div></section><section class="panel"><h2>Live team statistics</h2>'+teamLiveStats41(m.stats,m.g.away,m.g.home)+extraStats43(m)+'<p class="small muted">Live team totals come from called plays. Individual player box scores use the separate postgame statistics engine.</p></section><section class="panel"><h2>Play history</h2>'+liveLog41(m.drives)+'<button onclick="cancelLive40()">Discard uncommitted game</button></section>'
+ return '<section class="panel gameControls44">'+controls+'</section><section class="panel"><details><summary><b>Quarter scoring</b></summary>'+board.slice(board.indexOf('<div class="tablewrap">'))+'</details><h2>Live team statistics</h2>'+teamLiveStats41(m.stats,m.g.away,m.g.home)+extraStats43(m)+'<p class="small muted">'+(m.players44?'Player stats below are calculated from individual snaps. Passing yards are net of sacks.':'This game started before named play tracking; its original box-score method is preserved.')+'</p></section>'+livePlayers44(m)+'<section class="panel"><h2>Play history</h2>'+liveLog41(m.drives)+'<button onclick="cancelLive40()">Discard uncommitted game</button></section>'
+};
+
+
+/* V4.4 — field graphics and named snap statistics. */
+function initPlayers44(m){
+ const y=dynastyInit(),u=userSide41(m);
+ m.players44=[0,1].map(i=>{
+  const n=liveSide41(m,i);
+  const source=i===u?S.roster.filter(p=>p.starter).map(p=>[String(p.id),[p.name,p.pos,p.yr,p.ovr]]):Object.entries(y.players17?.[n]||aiRoster17({year:y.year,players17:{}},n));
+  return source.map(([id,p])=>({id,name:p[0],pos:p[1],yr:p[2],ovr:p[3],stats:{...initStats(),...Object.fromEntries(EXTRA28.map(k=>[k,0])),games:1}}))
+ });
+}
+function choosePlayer44(m,i,positions,r){
+ const all=m.players44?.[i]||[],pool=all.filter(p=>positions.includes(p.pos)),list=pool.length?pool:all;
+ if(!list.length)return null;
+ let x=r()*list.reduce((s,p)=>s+Math.max(1,p.ovr),0);for(const p of list){x-=Math.max(1,p.ovr);if(x<=0)return p}return list.at(-1)
+}
+function kicker44(m,i){return m.players44?.[i]?.find(p=>p.pos==='K')}
+function inc44(p,k,v=1){if(p)p.stats[k]=(p.stats[k]||0)+v}
+function trackSnap44(m,i,off,def,gain,incomplete,turnover,sacked,td){
+ if(!m.players44)return '';
+ const r=random17(m.seed41+'|actor44|'+m.seq),run=off.includes('run'),qb=choosePlayer44(m,i,['QB'],r),carrier=run?choosePlayer44(m,i,off==='Sweep run'?['RB','WR']:['RB'],r):qb,receiver=!run&&!sacked?choosePlayer44(m,i,off==='Screen'?['RB','WR']:['WR','RB'],r):null;
+ const defender=choosePlayer44(m,1-i,sacked?['DL','LB']:run?['DL','LB','DB']:['DB','LB'],r);
+ if(run){inc44(carrier,'carries');inc44(carrier,'rush',gain);if(turnover){inc44(carrier,'fum');inc44(carrier,'lost');inc44(defender,'ff');inc44(defender,'fr')}if(td)inc44(carrier,'td')}
+ else if(sacked){inc44(qb,'pass',gain);inc44(defender,'sacks');inc44(defender,'tfl')}
+ else{inc44(qb,'att');if(turnover){inc44(qb,'intThrown');inc44(defender,'defInt')}else if(!incomplete){inc44(qb,'cmp');inc44(qb,'pass',gain);inc44(receiver,'catches');inc44(receiver,'rec',gain);if(td){inc44(qb,'passTD');inc44(receiver,'td')}}}
+ if(!td&&!incomplete&&(!turnover||run)){inc44(defender,'tackles');if(gain<0&&!sacked)inc44(defender,'tfl')}
+ if(run)return (carrier?.name||'Runner')+(turnover?' fumbles; '+(defender?.name||'defense')+' recovers':td?' scores': ' carries; '+(defender?.name||'defense')+' makes the stop');
+ if(sacked)return (defender?.name||'Defender')+' sacks '+(qb?.name||'QB');
+ if(turnover)return (defender?.name||'Defender')+' intercepts '+(qb?.name||'QB');
+ if(incomplete)return (qb?.name||'QB')+' targets '+(receiver?.name||'receiver');
+ return (qb?.name||'QB')+' to '+(receiver?.name||'receiver')+(td?' for the score':'; '+(defender?.name||'defense')+' makes the stop')
+}
+function fieldSVG44(m){
+ const x=v=>50+v*5,yard=m.field,los=x(yard),first=x(Math.min(100,yard+m.toGo43)),away=brand23(m.g.away).primary,home=brand23(m.g.home).primary,abbr=n=>n.split(/\s+/).map(s=>s[0]).join('').slice(0,4).toUpperCase();
+ const left=m.poss===0?m.g.home:m.g.away,right=m.poss===0?m.g.away:m.g.home,lc=m.poss===0?home:away,rc=m.poss===0?away:home;
+ let svg='<svg class="field44" viewBox="0 0 600 266" role="img" aria-label="Football field, ball at '+esc(field41(yard))+', line to gain '+esc(field41(Math.min(100,yard+m.toGo43)))+'"><rect width="600" height="266" rx="5" fill="#245b35"/><rect x="0" y="0" width="50" height="266" fill="'+esc(lc)+'"/><rect x="550" y="0" width="50" height="266" fill="'+esc(rc)+'"/>';
+ for(let v=0;v<100;v+=10)svg+='<rect x="'+x(v)+'" y="0" width="50" height="266" fill="'+(v%20===0?'#39794a':'#327043')+'"/>';
+ for(let v=0;v<=100;v+=5){const xx=x(v);svg+='<path d="M'+xx+' 0V266" stroke="#f5f5eb" stroke-width="'+(v%10===0?2.2:1)+'" opacity="'+(v%10===0?.9:.5)+'"/>';if(v>0&&v<100&&v%10===0){const n=Math.min(v,100-v);svg+='<text x="'+xx+'" y="36" text-anchor="middle" fill="white" font-family="Arial" font-size="20" font-weight="bold">'+n+'</text><text x="'+xx+'" y="230" text-anchor="middle" fill="white" font-family="Arial" font-size="20" font-weight="bold" transform="rotate(180 '+xx+' 222)">'+n+'</text>'}}
+ for(let v=1;v<100;v++){const xx=x(v);svg+='<path d="M'+xx+' 100v7 M'+xx+' 159v7 M'+xx+' 0v5 M'+xx+' 261v5" stroke="#fff" stroke-width="1" opacity=".7"/>'}
+ svg+='<rect x="2" y="2" width="596" height="262" rx="3" fill="none" stroke="white" stroke-width="3"/><text transform="translate(30 133) rotate(-90)" text-anchor="middle" fill="white" stroke="#222" stroke-width=".8" paint-order="stroke" font-size="24" font-weight="bold">'+esc(abbr(left))+'</text><text transform="translate(570 133) rotate(90)" text-anchor="middle" fill="white" stroke="#222" stroke-width=".8" paint-order="stroke" font-size="24" font-weight="bold">'+esc(abbr(right))+'</text><path d="M'+first+' 3V263" stroke="#f8d24a" stroke-width="4"/><path d="M'+los+' 3V263" stroke="#76bcff" stroke-width="4"/><g transform="translate('+los+' 133) rotate(-15)"><ellipse rx="13" ry="8" fill="#9b512b" stroke="#fff" stroke-width="2"/><path d="M-6 0H6 M-3 -3v6 M0 -3v6 M3 -3v6" stroke="#fff" stroke-width="1.5"/></g><path d="M285 247h30l-8 -6m8 6-8 6" stroke="white" stroke-width="2" fill="none"/></svg><div class="fieldLegend44"><span style="color:#387bb7">━ Scrimmage</span><span style="color:#946a00">━ First down</span><span>Offense →</span></div>';
+ return svg
+}
+function livePlayers44(m){
+ if(!m.players44)return '';
+ const section=(i)=>{const rows=m.players44[i],groups=[['Passing',['cmp','att','pass','passTD','intThrown'],p=>p.stats.att||p.stats.pass],['Rushing',['carries','rush','td'],p=>p.stats.carries],['Receiving',['catches','rec','td'],p=>p.stats.catches],['Defense',['tackles','tfl','sacks','defInt'],p=>p.stats.tackles||p.stats.defInt||p.stats.sacks]];
+ const labels={cmp:'CMP',att:'ATT',pass:'NET YDS',passTD:'TD',intThrown:'INT',carries:'CAR',rush:'YDS',td:'TD*',catches:'REC',rec:'YDS',tackles:'TKL',tfl:'TFL',sacks:'SACK',defInt:'INT'};
+ return '<details '+(i===userSide41(m)?'open':'')+'><summary><b>'+esc(liveSide41(m,i))+'</b></summary>'+groups.map(([title,ks,filter])=>'<h3>'+title+'</h3><div class="tablewrap"><table><thead><tr><th>Player</th>'+ks.map(k=>'<th>'+labels[k]+'</th>').join('')+'</tr></thead><tbody>'+rows.filter(filter).map(p=>'<tr><td>'+esc(p.name)+'</td>'+ks.map(k=>'<td>'+p.stats[k]+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'</details>'};
+ return '<section class="panel"><h2>Live player statistics</h2>'+section(userSide41(m))+section(1-userSide41(m))+'<p class="small muted">*TD = total offensive scoring touchdowns. Passing yards include sack losses.</p></section>'
+}
+let finalPlayers44=null;
+const finalize44=finalizeLive40;
+finalizeLive40=function(){
+ const m=living40().live;
+ if(m?.mode43&&m.players44&&m.q===4){finalPlayers44={m,applied:false};try{return finalize44()}finally{finalPlayers44=null}}
+ return finalize44()
+};
+const playerStats44=playerStats;
+playerStats=function(pf,pa){
+ const ctx=finalPlayers44;if(!ctx||ctx.applied)return playerStats44(pf,pa);
+ ctx.applied=true;
+ for(const row of ctx.m.players44[userSide41(ctx.m)]){
+  const p=S.roster.find(q=>String(q.id)===row.id);if(!p)continue;
+  for(const target of [p.stats,p.career]){for(const [k,v] of Object.entries(row.stats))target[k]=(target[k]||0)+v;target.extraGP28=(target.extraGP28||0)+1}
+  p.energy=clamp(p.energy-int(8,18)-(S.risk==='Aggressive'?4:0),50,100)
+ }
+};
+const attach44=attachBox17;
+attachBox17=function(g,before){
+ const ctx=finalPlayers44,m=ctx?.m;
+ if(!m||g.home!==m.g.home||g.away!==m.g.away||!ctx.applied||g.hs!==m.hs||g.as!==m.as||g.box17)return attach44(g,before);
+ const y=archive17();g.box17=m.players44.map((rows,i)=>{
+  const n=liveSide41(m,i),players=y.players17[n]??={};
+  return rows.map(p=>{players[p.id]=[p.name,p.pos,p.yr,p.ovr];return [p.id,...statKeys17.map(k=>p.stats[k]),1,p.ovr,...EXTRA28.map(k=>p.stats[k]||0)]})
+ });g.liveRecap41.namedPlayers44=true;
+};
+function autoSnap44(m){
+ const user=m.poss===userSide41(m);
+ if(user&&m.down43===4){if(m.field>=65&&m.toGo43>2)return special43('Kick field goal',true);if(!m.ot&&m.field<60&&m.toGo43>2)return special43('Punt',true)}
+ const r=random17(m.seed41+'|autosnap44|'+m.seq);return snap43(user?callAI43(m,r):callDefAI43(m,r),true)
+}
+function simQuarter44(){
+ const m=living40().live;if(!liveValid43(m))return;
+ const q=m.period,ot=m.ot;let guard=0;
+ while(liveValid43(m)&&m.period===q&&m.ot===ot&&guard++<160){if(!autoSnap44(m))break}
+ refresh()
+}
+function saveLive44(){save();const b=document.getElementById('saveLive44');if(b)b.textContent=storageOK?'Saved ✓':'Export needed';if(!storageOK)exportSave()}
+function gameTop44(m){
+ const p=m.q===4?'FINAL':m.halftime?'HALFTIME':m.ot?'OT '+m.ot:'Q'+m.period+' · '+time41(m.clock),side=i=>'<div><div class="gameTeam44">'+logo23(liveSide41(m,i),'sm')+esc(liveSide41(m,i))+'</div><strong>'+m[i?'as':'hs']+'</strong></div>';
+ return '<div class="gameTop44"><div class="flex spread"><button style="padding:4px 9px;font-size:11px" onclick="goto(\'HQ\')">Pause / HQ</button><span class="small muted">'+S.year+' · '+(S.phase==='playoff'?'Playoffs':m.g.kind==='cup'?'Cup':'Week '+(S.week+1))+'</span><button style="padding:4px 9px;font-size:11px" onclick="exportSave()">Export</button></div><div class="liveScore41">'+side(1)+'<div><b>'+p+'</b></div>'+side(0)+'</div><div class="gameMeta44">'+(m.q===4?'Game complete':m.halftime?'Halftime · review player stats':esc(liveSide41(m,m.poss))+' ball · '+['','1st','2nd','3rd','4th'][m.down43]+' & '+m.toGo43+' · '+field41(m.field))+'</div></div>'
+}
+function gameFooter44(m){
+ return '<div class="gameFooter44">'+(m.q===4?'<button class="primary" onclick="finalizeLive40()">Commit result</button>':m.halftime?'<button class="primary" onclick="half43()">Second half</button>':'<button class="primary" onclick="simPoss43()">Sim drive</button><button onclick="simQuarter44()">Sim quarter</button>')+'<button id="saveLive44" onclick="saveLive44()">Save</button></div>'
+}
+let gameObs44=null;
+function measureGame44(){const root=document.getElementById('app'),f=root?.querySelector?.('.gameFooter44');if(f)root.style.setProperty('--gameFooter44',Math.ceil(f.getBoundingClientRect().height)+'px')}
+const render44=render;
+render=function(){
+ const root=document.getElementById('app'),m=S?.living40?.live,active=!menu34&&tab==='Game Day'&&m?.mode43;
+ gameObs44?.disconnect();
+ if(active){
+  const entering=!root.classList.contains('gameDay44');
+  root.classList.remove('hasDock401');root.classList.add('gameDay44');
+  root.innerHTML=gameTop44(m)+livePage40()+gameFooter44(m);measureGame44();
+  if(typeof ResizeObserver==='function'){gameObs44=new ResizeObserver(measureGame44);gameObs44.observe(root.querySelector('.gameFooter44'))}
+  if(entering)window.scrollTo({top:0,behavior:'instant'});return
+ }
+ root?.classList?.remove('gameDay44');return render44()
 };
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;if(!S&&!slotInfo34(activeSlot34).empty)throw Error('Choose an empty career slot');S=x;menu34=false;newSlot34=null;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});render();showInstalled352();startRelease31();
