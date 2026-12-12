@@ -4520,7 +4520,7 @@ function scoutStandings(){
  const all=all42(y),regular=all.filter(g=>g.kind!=='playoff'&&g.kind!=='cup'),pct=r=>r.w/Math.max(1,r.w+r.l);
  const rows=names.filter(n=>!scoutStandRegion||y.regions?.[n]===scoutStandRegion).map(n=>{
   const r=rec42(regular,n),cl=rec42(regular.filter(g=>y.classes?.[g.home]===c&&y.classes?.[g.away]===c),n),reg=rec42(regular.filter(g=>g.region),n),overall=rec42(all,n);
-  const raw=y.ratingEnd?.[n],rating=y.year===S.year&&S.world[n]?publicRating362(n,n===S.school?strength().overall:S.world[n].rating):Number.isFinite(raw)?publicRating362(n,raw,y.classes):null;
+  const raw=y.ratingEnd?.[n],rating=y.year===S.year&&S.world[n]?publicRating362(n,n===S.school?strength().overall:S.world[n].rating):archivedRating362(y,n);
   return {n,r,cl,reg,overall,rating}
  }).sort((a,b)=>{const x=scoutStandRegion?a.reg:a.cl,z=scoutStandRegion?b.reg:b.cl;return pct(z)-pct(x)||(z.pf-z.pa)-(x.pf-x.pa)||pct(b.r)-pct(a.r)||(b.rating??0)-(a.rating??0)||a.n.localeCompare(b.n)});
  return '<section class="panel"><h2>Statewide standings</h2>'+scoutSelectors(y,c,'stand')+
@@ -4575,6 +4575,245 @@ roster=function(){
   const p=S.tryouts.find(x=>x.id===Number(id));if(!p)return m;
   const n=scoutDepth(p.pos);return label+'<br><small class="'+(n<=starts()[p.pos]?'loss':'muted')+'">Current '+esc(p.pos)+' depth: '+n+'</small>'+tail
  })
+};
+
+
+/* Scout offseason: persisted, deterministic recruiting and limited retention. */
+function scoutKey(){return S.year+'|'+S.school}
+function scoutSkill(k){return Number(coachInit38().levels[k])||1}
+function scoutRetentionLimit(){return 1+Number(scoutSkill('leadership')>=4)+Number(scoutSkill('leadership')>=7)+Number(scoutSkill('leadership')>=10)}
+function scoutNearby(n){
+ return Object.keys(S.world).filter(x=>x!==n&&geo50[x]&&geo50[n]&&((S.world[x].cls==='8-player')===(S.world[n].cls==='8-player'))).sort((a,b)=>distance50(n,a)-distance50(n,b)||a.localeCompare(b)).slice(0,5)
+}
+function scoutTransfers(){
+ const w=transferWindow40();
+ if(w.scoutRequests)return w;
+ w.scoutRequests=[];w.scoutAttempts=Number(!!w.declined);
+ if(w.out)w.scoutRequests.push({...w.out,status:w.released?'departed':w.declined?'retained':'pending'});
+ if(!preseason25()||S.year<=2027||w.released||w.declined)return w;
+ const nearby=scoutNearby(S.school);if(!nearby.length)return w;
+ const r=random17('scout-transfer|'+scoutKey()),last=S.history[0],poor=last?.school===S.school&&last.w<last.l,changed=last&&last.school!==S.school;
+ const bench=S.roster.filter(p=>!p.starter&&p.yr>=10&&p.yr<=12&&!w.scoutRequests.some(q=>q.id===p.id)).sort((a,b)=>b.ovr-a.ovr).slice(0,12);
+ for(const p of bench){
+  if(w.scoutRequests.length>=5)break;
+  const chance=.13+(poor?.07:0)+(changed?.08:0)+(p.yr===12?.04:0);
+  if(r()<chance)w.scoutRequests.push({id:p.id,name:p.name,pos:p.pos,to:nearby[Math.floor(r()*nearby.length)],reason:changed?'Coaching change':poor?'Program situation':'Seeking more playing time',status:'pending'});
+ }
+ return w
+}
+function scoutRetentionChance(o,p){
+ const depth=S.roster.filter(q=>q.pos===p.pos&&q.ovr>p.ovr).length;
+ return clamp(Math.round(55+3*(scoutSkill('leadership')-1)+1.5*(scoutSkill('development')-1)+(S.prestige-50)*.35-depth*5+(p.starter?15:0)-(o.reason==='Coaching change'?8:0)),15,90)
+}
+function scoutDepart(o){
+ const p=S.roster.find(q=>q.id===o.id);if(!p){o.status='departed';return}
+ const y=archive17(),dest=aiRoster17(y,o.to),id='scout-transfer-'+S.year+'-'+p.id,key=p.key45||'coach/'+p.id;
+ if(!Object.values(dest).some(q=>q[4]===key))dest[id]=[p.name,p.pos,p.yr,p.ovr,key,p.pot,banned47(o.to,p.number)||Object.values(dest).some(q=>q[6]===p.number)?'':p.number??''];
+ if(y.players17?.[S.school])delete y.players17[S.school][p.id];
+ S.roster=S.roster.filter(q=>q.id!==p.id);o.status='departed';
+ living40().moves.unshift({year:S.year,name:p.name,pos:p.pos,from:S.school,to:o.to});note(p.name+' transfers to '+o.to+'.')
+}
+function scoutDecideTransfer(id,keep){
+ if(!preseason25())return;
+ const w=scoutTransfers(),o=w.scoutRequests.find(x=>x.id===id),p=S.roster.find(x=>x.id===id);
+ if(!o||!p||o.status!=='pending')return;
+ if(keep){
+  if(w.scoutAttempts>=scoutRetentionLimit())return;
+  if(!confirm('Use one retention attempt on '+p.name+'?'))return;
+  w.scoutAttempts++;
+  const chance=scoutRetentionChance(o,p);
+  if(random17('scout-retain|'+scoutKey()+'|'+id)()*100<chance){o.status='retained';note(p.name+' chooses to stay at '+S.school+'.')}
+  else{scoutDepart(o);note('Retention attempt unsuccessful for '+p.name+'.')}
+ }else{
+  if(!confirm('Allow '+p.name+' to transfer?'))return;
+  scoutDepart(o)
+ }
+ if(w.out?.id===id){w.declined=o.status==='retained';w.released=o.status==='departed'}
+ refresh()
+}
+function scoutResolveTransfers(){
+ const w=scoutTransfers();
+ for(const o of w.scoutRequests.filter(q=>q.status==='pending')){
+  scoutDepart(o);if(w.out?.id===o.id)w.released=true
+ }
+}
+function scoutProjectedDepth(pos){
+ const pending=new Set(scoutTransfers().scoutRequests.filter(o=>o.status==='pending').map(o=>o.id));
+ return S.roster.filter(p=>p.pos===pos&&!pending.has(p.id)).length
+}
+transferPanel40=function(){
+ if(!preseason25())return '<section class="panel"><h2>Transfer window</h2><p>Closed until next preseason.</p></section>';
+ const w=scoutTransfers(),remaining=Math.max(0,scoutRetentionLimit()-w.scoutAttempts);
+ const incoming=w.accepted?'<p>Incoming transfer accepted: '+esc(w.choice)+'</p>':w.offers.length?w.offers.map((p,i)=>'<div class="rowcard flex spread"><div><b>'+esc(p.name)+'</b> · '+esc(p.pos)+'<br><small>'+esc(p.from)+' · Grade '+p.yr+' · OVR '+p.ovr+' · POT '+p.pot+'</small></div><button onclick="acceptTransfer40('+i+')">Accept</button></div>').join(''):'<p>No incoming transfer interest this preseason.</p>';
+ const outgoing=w.scoutRequests.map(o=>{
+  const p=S.roster.find(x=>x.id===o.id);
+  if(o.status!=='pending'||!p)return '<div class="rowcard"><b>'+esc(o.name)+'</b> · '+esc(o.pos)+' · '+esc(o.status)+'</div>';
+  return '<div class="rowcard"><h3>'+esc(p.name)+' · '+esc(p.pos)+'</h3><p>Grade '+p.yr+' · OVR '+p.ovr+' · Potential '+p.pot+'<br>Wants '+schoolName23(o.to)+' · '+esc(o.reason)+'</p><p><b>'+scoutRetentionChance(o,p)+'% chance to stay</b></p><div class="flex"><button onclick="scoutDecideTransfer('+p.id+',false)">Allow departure</button><button class="primary" '+(!remaining?'disabled':'')+' onclick="scoutDecideTransfer('+p.id+',true)">Attempt retention</button></div></div>'
+ }).join('')||'<p>No players have requested a transfer.</p>';
+ return '<section class="panel"><h2>Preseason transfer window</h2><p><b>'+remaining+' of '+scoutRetentionLimit()+' retention attempts left</b> · Leadership levels 4, 7 and 10 unlock extra attempts.</p><h3>Outgoing requests</h3>'+outgoing+'<h3>Incoming offers</h3>'+incoming+'</section>'
+};
+function scoutBudget(){return 40+3*(scoutSkill('leadership')-1)+Math.floor((scoutSkill('development')-1)/2)*2}
+function scoutRecruitState(){
+ if(S.scoutRecruit?.key===scoutKey())return S.scoutRecruit;
+ const near=scoutNearby(S.school),list=S.tryouts.map((p,i)=>{
+  const r=random17('scout-prospect|'+scoutKey()+'|'+p.id),home=near.length&&i%4===3?near[Math.floor(r()*near.length)]:S.school;
+  const others=[...new Set([home,...scoutNearby(home),S.school])].filter(n=>n!==S.school).slice(0,2);
+  const teams=[S.school,...others],weights={};
+  for(const n of teams){
+   const own=n===S.school,t=S.world[n],rating=publicRating362(n,own?strength().overall:t.rating);
+   const distance=geo50[n]&&geo50[home]?distance50(n,home):0;
+   weights[n]=Math.round(35+(n===home?30:0)+(Number(rating)||50)*.22-Math.min(15,distance*7)+r()*8)
+  }
+  return {id:p.id,name:p.name,pos:p.pos,ovr:p.ovr,pot:p.pot,home,teams,weights,spent:0,status:'open'}
+ });
+ return S.scoutRecruit={key:scoutKey(),week:1,done:false,alloc:{},list,limit:Math.max(S.invited,limit28()),baseInvited:S.invited}
+}
+function scoutRemaining(a){return Math.max(0,scoutBudget()-Object.values(a.alloc).reduce((s,v)=>s+v,0))}
+function scoutInterest(a,p,n,preview=true){
+ const own=n===S.school,spent=own&&preview?(a.alloc[p.id]||0):0;
+ const current=own?scoutProjectedDepth(p.pos):0,need=own?Math.max(0,group()[p.pos]-current)*3:0;
+ return Math.max(1,p.weights[n]+spent*(1.4+scoutSkill('leadership')*.035)+need)
+}
+function scoutOdds(a,p,n){
+ const weights=p.teams.map(t=>scoutInterest(a,p,t));
+ return Math.round(100*weights[p.teams.indexOf(n)]/weights.reduce((s,v)=>s+v,0))
+}
+function scoutAllocate(id,amount){
+ if(!preseason25())return;
+ const a=scoutRecruitState(),p=a.list.find(x=>x.id===id);
+ if(a.done||!p||p.status!=='open')return;
+ const old=a.alloc[id]||0,next=clamp(old+amount,0,30);
+ if(next-old>scoutRemaining(a))return;
+ if(next)a.alloc[id]=next;else delete a.alloc[id];
+ refresh()
+}
+function scoutCommit(a){
+ const ranked=a.list.slice().sort((p,q)=>q.spent-p.spent||q.pot-p.pot||p.id-q.id);
+ const y=archive17();y.scoutFreshmen??=[];
+ for(const p of ranked){
+  const player=S.tryouts.find(x=>x.id===p.id);if(!player||p.status!=='open')continue;
+  const teams=p.teams.filter(n=>n!==S.school||p.spent>0&&S.invited<a.limit);
+  if(!teams.length){p.status='uncommitted';continue}
+  const weights=teams.map(n=>scoutInterest(a,p,n,false)),r=random17('scout-sign|'+scoutKey()+'|'+p.id);let roll=r()*weights.reduce((s,v)=>s+v,0),winner=teams.at(-1);
+  for(let i=0;i<teams.length;i++){roll-=weights[i];if(roll<0){winner=teams[i];break}}
+  const key=[S.year,p.home,'freshman',S.school,p.id].join('/');
+  if(winner===S.school){
+   player.key45=key;S.roster.push(player);S.invited++
+  }else{
+   const roster=aiRoster17(y,winner),id='scout-fresh-'+S.school+'-'+p.id;
+   if(!Object.values(roster).some(q=>q[4]===key))roster[id]=[player.name,player.pos,9,player.ovr,key,player.pot,'']
+  }
+  p.status='committed';p.winner=winner;
+  if(!y.scoutFreshmen.some(x=>x.key===key))y.scoutFreshmen.push({key,name:player.name,pos:player.pos,ovr:player.ovr,pot:player.pot,home:p.home,to:winner});
+  S.tryouts=S.tryouts.filter(q=>q.id!==p.id);
+  note(player.name+' commits to '+winner+' for freshman football.')
+ }
+ a.done=true
+}
+function scoutAdvanceRecruit(auto=false){
+ if(!preseason25())return false;
+ const a=scoutRecruitState();if(a.done)return true;
+ if(scoutTransfers().scoutRequests.some(o=>o.status==='pending')){
+  if(!auto){alert('Resolve outgoing transfer requests first.');return false}
+  scoutResolveTransfers()
+ }
+ if(auto&&scoutRemaining(a)>0){
+  const best=a.list.filter(p=>p.status==='open').sort((p,q)=>(group()[q.pos]-scoutProjectedDepth(q.pos))-(group()[p.pos]-scoutProjectedDepth(p.pos))||q.pot-p.pot);
+  for(const p of best){const n=Math.min(15,30-(a.alloc[p.id]||0),scoutRemaining(a));if(n>0)a.alloc[p.id]=(a.alloc[p.id]||0)+n}
+ }
+ for(const p of a.list.filter(x=>x.status==='open')){
+  const points=a.alloc[p.id]||0;p.spent+=points;p.weights[S.school]+=points*(1.4+scoutSkill('leadership')*.035);
+  for(const n of p.teams.filter(n=>n!==S.school)){
+   const r=random17('scout-ai|'+scoutKey()+'|'+p.id+'|'+n+'|'+a.week),previous=S.dynasty.years[S.year-1]?.players17?.[n]||{};
+   const depth=Object.values(previous).filter(q=>q[1]===p.pos&&q[2]<12).length,need=Math.max(0,(starts()[p.pos]||1)-depth);
+   p.weights[n]+=Math.round(8+r()*15+Math.min(6,need*2)+(n===p.home?4:0))
+  }
+ }
+ a.alloc={};if(a.week===4)scoutCommit(a);else a.week++;
+ return true
+}
+function scoutAdvanceButton(){if(scoutAdvanceRecruit())refresh()}
+function scoutAutoRecruit(){
+ if(!preseason25()||!confirm('Simulate the remaining recruiting weeks? Any unresolved transfer requests will be allowed to leave.'))return;
+ while(!scoutRecruitState().done){if(!scoutAdvanceRecruit(true))break}
+ refresh()
+}
+let scoutRecruitSort='need',scoutRecruitPos='All';
+function scoutRecruitPanel(){
+ const a=scoutRecruitState(),left=scoutRemaining(a),pending=scoutTransfers().scoutRequests.filter(o=>o.status==='pending').length;
+ const sort=(p,q)=>scoutRecruitSort==='ovr'?q.ovr-p.ovr:scoutRecruitSort==='pot'?q.pot-p.pot:scoutRecruitSort==='interest'?scoutOdds(a,q,S.school)-scoutOdds(a,p,S.school):scoutRecruitSort==='position'?p.pos.localeCompare(q.pos)||q.pot-p.pot:(group()[q.pos]-scoutProjectedDepth(q.pos))-(group()[p.pos]-scoutProjectedDepth(p.pos))||q.pot-p.pot;
+ const depth=Object.keys(group()).map(pos=>'<span class="tag '+(scoutProjectedDepth(pos)<starts()[pos]?'loss':'')+'">'+pos+' '+scoutProjectedDepth(pos)+'/'+group()[pos]+'</span>').join(' ');
+ const cards=a.list.filter(p=>scoutRecruitPos==='All'||p.pos===scoutRecruitPos).sort(sort).map(p=>{
+  const current=scoutProjectedDepth(p.pos),points=a.alloc[p.id]||0;
+  const teams=p.teams.map(n=>'<div class="flex spread"><small>'+schoolName23(n)+'</small><b>'+scoutOdds(a,p,n)+'%</b></div>').join('');
+  return '<div class="rowcard"><div class="flex spread"><b>'+esc(p.name)+' · '+esc(p.pos)+'</b>'+(p.winner?'<span class="tag">'+esc(p.winner)+'</span>':'')+'</div><small>OVR '+p.ovr+' · Potential '+p.pot+' · Local school: '+esc(p.home)+'</small><br><b class="'+(current<starts()[p.pos]?'loss':'')+'">Current depth: '+current+' '+esc(p.pos)+' · target '+group()[p.pos]+'</b>'+
+  (a.done?'<p>'+esc(p.status==='committed'?'Committed to '+p.winner:'Not signed')+'</p>':teams+'<div class="flex spread"><span>Points this week: <b>'+points+'</b> · total '+p.spent+'</span><div class="flex"><button '+(!points?'disabled':'')+' onclick="scoutAllocate('+p.id+',-5)">−5</button><button '+(left<5||points>=30?'disabled':'')+' onclick="scoutAllocate('+p.id+',5)">+5</button></div></div>')+'</div>'
+ }).join('');
+ return '<section class="panel"><div class="flex spread"><h2>Freshman recruiting</h2><span class="tag">'+(a.done?'Complete':'Week '+a.week+' of 4')+'</span></div><p>'+S.invited+'/'+a.limit+' commitments · '+(a.done?'Recruiting closed. Review your depth chart before Week 1.':left+' of '+scoutBudget()+' weekly points remaining')+'</p>'+
+ '<p class="small muted">Local schools have an advantage. Coaching, playing time and CPU recruiting influence commitments. Percentages estimate current interest, not guarantees.</p><h3>Projected roster depth</h3><div class="flex">'+depth+'</div>'+
+ (pending?'<p class="loss">Resolve '+pending+' outgoing transfer request(s) before advancing recruiting.</p>':'')+
+ '<div class="formgrid"><label>Sort'+select47([['need','Roster need'],['ovr','Overall'],['pot','Potential'],['interest','Interest'],['position','Position']],scoutRecruitSort,'scoutRecruitSort=this.value;render()')+'</label><label>Position'+select47(['All',...Object.keys(group())].map(x=>[x,x]),scoutRecruitPos,'scoutRecruitPos=this.value;render()')+'</label></div>'+
+ cards+(!cards?'<p>No prospects match this filter.</p>':'')+
+ (a.done?'':'<div class="flex"><button class="primary" '+(pending?'disabled':'')+' onclick="scoutAdvanceButton()">'+(a.week===4?'Lock commitments':'Advance recruiting week')+'</button><button onclick="scoutAutoRecruit()">Simulate remaining weeks</button></div>')+'</section>'
+}
+const scoutRecruitRoster=roster;
+roster=function(){
+ const html=scoutRecruitRoster();if(!preseason25())return html;
+ const start=html.lastIndexOf('<section class="panel"><div class="flex spread"><h2>Preseason tryouts</h2>');
+ if(start<0)return scoutRecruitPanel()+html;
+ const end=html.indexOf('</section>',start);
+ return end<0?scoutRecruitPanel()+html:html.slice(0,start)+scoutRecruitPanel()+html.slice(end+10)
+};
+const scoutLimitOriginal=setTryoutLimit28;
+setTryoutLimit28=function(v){
+ if(preseason25()&&S.scoutRecruit?.key===scoutKey()){
+  const a=S.scoutRecruit;
+  if(a.done||a.week>1||Object.keys(a.alloc).length){alert('Recruiting limit is locked once recruiting starts.');render();return}
+  if(Number(v)<S.invited){alert('Limit cannot be below existing commitments.');render();return}
+  S.scoutRecruit=null
+ }
+ return scoutLimitOriginal(v)
+};
+const scoutOriginalSetup=setupYear;
+setupYear=function(){
+ const preserve=S.scoutRecruit?.key===scoutKey()?{a:S.scoutRecruit,tryouts:S.tryouts,invited:S.invited}:null;
+ const result=scoutOriginalSetup();
+ if(preserve&&preserve.a.key===scoutKey()){S.scoutRecruit=preserve.a;S.tryouts=preserve.tryouts;S.invited=preserve.invited}
+ return result
+};
+const scoutFinishOriginal=finishPreseason25;
+finishPreseason25=function(){
+ if(preseason25()&&ready22()&&!(editMode22&&editOwner21===S&&editLog21.length)){
+  const a=scoutRecruitState(),pending=scoutTransfers().scoutRequests.some(o=>o.status==='pending');
+  if(!a.done||pending){
+   if(!confirm('Finish remaining recruiting automatically and allow unresolved outgoing transfers to leave?')){tab='Roster';render();return false}
+   scoutResolveTransfers();while(!a.done){if(!scoutAdvanceRecruit(true))break}
+  }
+  for(const [pos,min] of Object.entries(starts()))while(S.roster.filter(p=>p.pos===pos).length<min){
+   const p=makePlayer(pos,9,team().base-10);S.roster.push(p);note(p.name+' joins as a local walk-on to fill a roster shortage.')
+  }
+  autoLineup();save()
+ }
+ return scoutFinishOriginal()
+};
+const scoutBadgeOriginal=badge49;
+badge49=function(n){
+ if(n==='Roster'&&preseason25()){
+  const w=scoutTransfers(),count=(w.accepted?0:w.offers.length)+w.scoutRequests.filter(o=>o.status==='pending').length;
+  return count?'<i class="notice49">'+count+'</i>':''
+ }
+ return scoutBadgeOriginal(n)
+};
+const scoutHQOriginal=hq;
+hq=function(){
+ const html=scoutHQOriginal();if(!preseason25())return html;
+ const a=scoutRecruitState();
+ return '<section class="panel"><h2>Offseason checklist</h2><p>Graduation and development complete · '+scoutTransfers().scoutRequests.filter(o=>o.status==='pending').length+' transfer decisions · '+(a.done?'Recruiting complete':'Recruiting week '+a.week+'/4')+'</p><button onclick="goto(\'Roster\')">Manage offseason roster</button></section>'+html
+};
+const scoutNewsOriginal=newsPage40;
+newsPage40=function(){
+ const y=dynastyInit(),items=y.scoutFreshmen||[];
+ return (items.length?'<section class="panel"><h2>Freshman commitments · '+y.year+'</h2>'+items.map(p=>'<div class="rowcard"><h3>'+esc(p.name)+' chooses '+schoolName23(p.to)+'</h3><p>'+esc(p.pos)+' · OVR '+p.ovr+' · Potential '+p.pot+' · '+(p.home===p.to?'Stays local':'Chooses a nearby program over '+esc(p.home))+'.</p></div>').join('')+'</section>':'')+scoutNewsOriginal()
 };
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;if(!S&&!slotInfo34(activeSlot34).empty)throw Error('Choose an empty career slot');S=x;menu34=false;newSlot34=null;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});boot45();
