@@ -4502,5 +4502,80 @@ const homeFB=homeMenu34,settingsFB=settingsPage;
 homeMenu34=function(){return homeFB()+linksFB()};
 settingsPage=function(){return '<section class="panel"><div class="eyebrow">Feedback</div>'+linksFB()+'</section>'+settingsFB()};
 
+
+/* Scout: statewide views, without changing the season simulation or old archives. */
+let scoutStandClass=null,scoutStandYear=null,scoutStandRegion='',scoutPlayClass=null,scoutPlayYear=null;
+function scoutYears(){return years32().filter(y=>y&&y.year!=null)}
+function scoutYear(v){return scoutYears().find(y=>String(y.year)===String(v))||dynastyInit()}
+function scoutClasses(y){return CLASSES.filter(c=>Object.values(y.classes||{}).includes(c))}
+function scoutClass(y,v){const a=scoutClasses(y);return a.includes(v)?v:a.includes(S.class)?S.class:a[0]}
+function scoutSelectors(y,c,kind){
+ const stand=kind==='stand',a=scoutClasses(y),yv=stand?'scoutStandYear':'scoutPlayYear',cv=stand?'scoutStandClass':'scoutPlayClass';
+ return '<div class="formgrid"><label>Season'+select47(scoutYears().map(z=>[z.year,z.year]),y.year,yv+'=this.value;'+(stand?"scoutStandRegion='';":'')+'render()')+'</label><label>Classification'+select47(a.map(x=>[x,x]),c,cv+'=this.value;'+(stand?"scoutStandRegion='';":'')+'render()')+'</label></div>'
+}
+function scoutStandings(){
+ const y=scoutYear(scoutStandYear),c=scoutClass(y,scoutStandClass),names=Object.keys(y.classes||{}).filter(n=>y.classes[n]===c);
+ const regions=[...new Set(names.map(n=>y.regions?.[n]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ if(!regions.includes(scoutStandRegion))scoutStandRegion='';
+ const all=all42(y),regular=all.filter(g=>g.kind!=='playoff'&&g.kind!=='cup'),pct=r=>r.w/Math.max(1,r.w+r.l);
+ const rows=names.filter(n=>!scoutStandRegion||y.regions?.[n]===scoutStandRegion).map(n=>{
+  const r=rec42(regular,n),cl=rec42(regular.filter(g=>y.classes?.[g.home]===c&&y.classes?.[g.away]===c),n),reg=rec42(regular.filter(g=>g.region),n),overall=rec42(all,n);
+  const raw=y.ratingEnd?.[n],rating=y.year===S.year&&S.world[n]?publicRating362(n,n===S.school?strength().overall:S.world[n].rating):Number.isFinite(raw)?publicRating362(n,raw,y.classes):null;
+  return {n,r,cl,reg,overall,rating}
+ }).sort((a,b)=>{const x=scoutStandRegion?a.reg:a.cl,z=scoutStandRegion?b.reg:b.cl;return pct(z)-pct(x)||(z.pf-z.pa)-(x.pf-x.pa)||pct(b.r)-pct(a.r)||(b.rating??0)-(a.rating??0)||a.n.localeCompare(b.n)});
+ return '<section class="panel"><h2>Statewide standings</h2>'+scoutSelectors(y,c,'stand')+
+ (regions.length?'<label>Region'+select47([['','All regions'],...regions.map(x=>[x,x])],scoutStandRegion,"scoutStandRegion=this.value;render()")+'</label>':'<p class="small muted">Region assignments are not recorded for this selection.</p>')+
+ '<p class="small muted">Sorted by '+(scoutStandRegion?'region':'classification')+' regular-season win percentage and point differential, then regular-season record and rating. Overall includes recorded postseason games. These standings do not change playoff seeding.</p>'+
+ (y.coverage!=='full'?'<p class="small muted">Partial or legacy archive: only recorded results are displayed.</p>':'')+
+ '<div class="tablewrap"><table><thead><tr><th>#</th><th>School</th><th>Region</th><th>Class</th><th>Overall</th><th>Rating</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(r.n===S.school?'me':'')+'"><td>'+(i+1)+'</td><td>'+schoolName23(r.n)+'</td><td>'+(y.regions?.[r.n]?r.reg.w+'–'+r.reg.l:'—')+'</td><td>'+r.cl.w+'–'+r.cl.l+'</td><td>'+r.overall.w+'–'+r.overall.l+'</td><td>'+(r.rating??'—')+'</td></tr>').join('')+'</tbody></table></div>'+
+ (!rows.length?'<p>No classification records available for this season.</p>':'')+'</section>'
+}
+const scoutOldRankings=rankings;
+rankings=function(){return scoutStandings()+scoutOldRankings().split('<section class="panel"><h2>')[0]};
+function scoutBracket(y,c){
+ const games=all42(y).filter(g=>g.kind==='playoff'&&(g.cls===c||(y.classes?.[g.home]===c&&y.classes?.[g.away]===c)));
+ const names=Object.keys(y.seeds||{}).filter(n=>y.classes?.[n]===c).sort((a,b)=>y.seeds[a]-y.seeds[b]);
+ const champ=y.champions?.find(x=>x.cls===c)?.name;
+ const name=n=>(y.seeds?.[n]?'#'+y.seeds[n]+' ':'')+schoolName23(n);
+ const card=(a,b,g)=>'<div class="match">'+[a,b].filter(Boolean).map(n=>'<div class="scoreline '+(g?.winner===n?'win':'')+'"><span>'+name(n)+'</span><b>'+(g?(n===g.home?g.hs:g.as):'—')+'</b></div>').join('')+(!b||!a?'<small>First-round bye</small>':'')+(g?.ot?'<small>OT</small>':'')+'</div>';
+ let rounds=[];
+ if(names.length>=2){
+  let slots=seedSlots(names);
+  while(slots.length>1){
+   const stage=stageName(slots.length),next=[],cards=[];
+   for(let i=0;i<slots.length;i+=2){
+    const a=slots[i],b=slots[i+1];
+    if(!a&&!b){next.push(null);continue}
+    if(!a||!b){cards.push(card(a,b));next.push(a||b);continue}
+    const g=games.find(g=>g.stage===stage&&((g.home===a&&g.away===b)||(g.home===b&&g.away===a)));
+    cards.push(card(a,b,g));next.push(g?.winner||null);
+   }
+   if(cards.length)rounds.push('<div class="round"><h3>'+esc(stage)+'</h3>'+cards.join('')+'</div>');
+   if(next.includes(null))break;
+   slots=next
+  }
+ }else{
+  for(const stage of [...new Set(games.map(g=>g.stage))])rounds.push('<div class="round"><h3>'+esc(stage)+'</h3>'+games.filter(g=>g.stage===stage).map(g=>card(g.home,g.away,g)).join('')+'</div>')
+ }
+ if(champ)rounds.push('<div class="round"><h3>Champion</h3><div class="match win">'+name(champ)+'</div></div>');
+ if(!rounds.length)return '<p>'+(y.year===S.year&&!y.complete?'This classification’s playoff results will appear when its tournament is simulated.':'No playoff records were saved for this classification and season.')+'</p>';
+ return bracketControls28('<div class="bracket seeded">'+rounds.join('')+'</div>')
+}
+const scoutOldPlayoff=playoffPage;
+playoffPage=function(){
+ const y=scoutYear(scoutPlayYear),c=scoutClass(y,scoutPlayClass),header='<section class="panel"><h2>State playoffs · all classifications</h2>'+scoutSelectors(y,c,'play')+'<p class="small muted">Historical brackets use the season’s recorded alignment and seeds. Other classifications are simulated when your state tournament finishes.</p></section>';
+ return header+(y.year===S.year&&c===S.class?scoutOldPlayoff():'<section class="panel"><h2>'+esc(c||'Unknown')+' · '+y.year+'</h2>'+scoutBracket(y,c)+'</section>')
+};
+function scoutDepth(pos){return S.roster.filter(p=>p.pos===pos).length}
+const scoutDepthRoster=roster;
+roster=function(){
+ let html=scoutDepthRoster();
+ if(!preseason25())return html;
+ return html.replace(/(<small>OVR (\d+) · Potential (\d+)<\/small>)(<\/div><button [^>]*onclick="invite\((\d+)\)")/g,(m,label,ovr,pot,tail,id)=>{
+  const p=S.tryouts.find(x=>x.id===Number(id));if(!p)return m;
+  const n=scoutDepth(p.pos);return label+'<br><small class="'+(n<=starts()[p.pos]?'loss':'muted')+'">Current '+esc(p.pos)+' depth: '+n+'</small>'+tail
+ })
+};
+
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;if(!S&&!slotInfo34(activeSlot34).empty)throw Error('Choose an empty career slot');S=x;menu34=false;newSlot34=null;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});boot45();
 </script></body></html>
