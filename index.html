@@ -4520,9 +4520,9 @@ function scoutStandings(){
  const all=all42(y),regular=all.filter(g=>g.kind!=='playoff'&&g.kind!=='cup'),pct=r=>r.w/Math.max(1,r.w+r.l);
  const rows=names.filter(n=>!scoutStandRegion||y.regions?.[n]===scoutStandRegion).map(n=>{
   const r=rec42(regular,n),cl=rec42(regular.filter(g=>y.classes?.[g.home]===c&&y.classes?.[g.away]===c),n),reg=rec42(regular.filter(g=>g.region),n),overall=rec42(all,n);
-  const raw=y.ratingEnd?.[n],rating=y.year===S.year&&S.world[n]?publicRating362(n,n===S.school?strength().overall:S.world[n].rating):archivedRating362(y,n);
+  const rating=y.year===S.year&&S.world[n]?publicRating362(n,n===S.school?strength().overall:S.world[n].rating):archivedRating362(y,n);
   return {n,r,cl,reg,overall,rating}
- }).sort((a,b)=>{const x=scoutStandRegion?a.reg:a.cl,z=scoutStandRegion?b.reg:b.cl;return pct(z)-pct(x)||(z.pf-z.pa)-(x.pf-x.pa)||pct(b.r)-pct(a.r)||(b.rating??0)-(a.rating??0)||a.n.localeCompare(b.n)});
+ }).sort((a,b)=>{const x=scoutStandRegion?a.reg:a.cl,z=scoutStandRegion?b.reg:b.cl;return pct(z)-pct(x)||(z.pf-z.pa)-(x.pf-x.pa)||pct(b.r)-pct(a.r)||(Number(b.rating)||0)-(Number(a.rating)||0)||a.n.localeCompare(b.n)});
  return '<section class="panel"><h2>Statewide standings</h2>'+scoutSelectors(y,c,'stand')+
  (regions.length?'<label>Region'+select47([['','All regions'],...regions.map(x=>[x,x])],scoutStandRegion,"scoutStandRegion=this.value;render()")+'</label>':'<p class="small muted">Region assignments are not recorded for this selection.</p>')+
  '<p class="small muted">Sorted by '+(scoutStandRegion?'region':'classification')+' regular-season win percentage and point differential, then regular-season record and rating. Overall includes recorded postseason games. These standings do not change playoff seeding.</p>'+
@@ -4530,8 +4530,7 @@ function scoutStandings(){
  '<div class="tablewrap"><table><thead><tr><th>#</th><th>School</th><th>Region</th><th>Class</th><th>Overall</th><th>Rating</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(r.n===S.school?'me':'')+'"><td>'+(i+1)+'</td><td>'+schoolName23(r.n)+'</td><td>'+(y.regions?.[r.n]?r.reg.w+'–'+r.reg.l:'—')+'</td><td>'+r.cl.w+'–'+r.cl.l+'</td><td>'+r.overall.w+'–'+r.overall.l+'</td><td>'+(r.rating??'—')+'</td></tr>').join('')+'</tbody></table></div>'+
  (!rows.length?'<p>No classification records available for this season.</p>':'')+'</section>'
 }
-const scoutOldRankings=rankings;
-rankings=function(){return scoutStandings()+scoutOldRankings().split('<section class="panel"><h2>')[0]};
+rankings=function(){return '<div class="linkrow49"><button onclick="show47(\'Poll\')">Preseason poll</button><button onclick="goto(\'Playoffs\')">Playoffs</button><button onclick="show47(\'Leaders\')">Leaders</button></div>'+scoutStandings()};
 function scoutBracket(y,c){
  const games=all42(y).filter(g=>g.kind==='playoff'&&(g.cls===c||(y.classes?.[g.home]===c&&y.classes?.[g.away]===c)));
  const names=Object.keys(y.seeds||{}).filter(n=>y.classes?.[n]===c).sort((a,b)=>y.seeds[a]-y.seeds[b]);
@@ -4610,7 +4609,7 @@ function scoutDepart(o){
  const y=archive17(),dest=aiRoster17(y,o.to),id='scout-transfer-'+S.year+'-'+p.id,key=p.key45||'coach/'+p.id;
  if(!Object.values(dest).some(q=>q[4]===key))dest[id]=[p.name,p.pos,p.yr,p.ovr,key,p.pot,banned47(o.to,p.number)||Object.values(dest).some(q=>q[6]===p.number)?'':p.number??''];
  if(y.players17?.[S.school])delete y.players17[S.school][p.id];
- S.roster=S.roster.filter(q=>q.id!==p.id);o.status='departed';
+ S.roster=S.roster.filter(q=>q.id!==p.id);if(p.starter){const reserve=S.roster.filter(q=>q.pos===p.pos&&!q.starter).sort((a,b)=>b.ovr-a.ovr)[0];if(reserve)reserve.starter=true}o.status='departed';
  living40().moves.unshift({year:S.year,name:p.name,pos:p.pos,from:S.school,to:o.to});note(p.name+' transfers to '+o.to+'.')
 }
 function scoutDecideTransfer(id,keep){
@@ -4740,17 +4739,17 @@ function scoutAutoRecruit(){
 }
 let scoutRecruitSort='need',scoutRecruitPos='All';
 function scoutRecruitPanel(){
- const a=scoutRecruitState(),left=scoutRemaining(a),pending=scoutTransfers().scoutRequests.filter(o=>o.status==='pending').length;
+ const a=scoutRecruitState(),left=scoutRemaining(a),pending=scoutTransfers().scoutRequests.filter(o=>o.status==='pending').length,locked=a.done||a.week>1||Object.keys(a.alloc).length>0;
  const sort=(p,q)=>scoutRecruitSort==='ovr'?q.ovr-p.ovr:scoutRecruitSort==='pot'?q.pot-p.pot:scoutRecruitSort==='interest'?scoutOdds(a,q,S.school)-scoutOdds(a,p,S.school):scoutRecruitSort==='position'?p.pos.localeCompare(q.pos)||q.pot-p.pot:(group()[q.pos]-scoutProjectedDepth(q.pos))-(group()[p.pos]-scoutProjectedDepth(p.pos))||q.pot-p.pot;
  const depth=Object.keys(group()).map(pos=>'<span class="tag '+(scoutProjectedDepth(pos)<starts()[pos]?'loss':'')+'">'+pos+' '+scoutProjectedDepth(pos)+'/'+group()[pos]+'</span>').join(' ');
  const cards=a.list.filter(p=>scoutRecruitPos==='All'||p.pos===scoutRecruitPos).sort(sort).map(p=>{
-  const current=scoutProjectedDepth(p.pos),points=a.alloc[p.id]||0;
+  const current=scoutDepth(p.pos),projected=scoutProjectedDepth(p.pos),points=a.alloc[p.id]||0;
   const teams=p.teams.map(n=>'<div class="flex spread"><small>'+schoolName23(n)+'</small><b>'+scoutOdds(a,p,n)+'%</b></div>').join('');
-  return '<div class="rowcard"><div class="flex spread"><b>'+esc(p.name)+' · '+esc(p.pos)+'</b>'+(p.winner?'<span class="tag">'+esc(p.winner)+'</span>':'')+'</div><small>OVR '+p.ovr+' · Potential '+p.pot+' · Local school: '+esc(p.home)+'</small><br><b class="'+(current<starts()[p.pos]?'loss':'')+'">Current depth: '+current+' '+esc(p.pos)+' · target '+group()[p.pos]+'</b>'+
+  return '<div class="rowcard"><div class="flex spread"><b>'+esc(p.name)+' · '+esc(p.pos)+'</b>'+(p.winner?'<span class="tag">'+esc(p.winner)+'</span>':'')+'</div><small>OVR '+p.ovr+' · Potential '+p.pot+' · Local school: '+esc(p.home)+'</small><br><b class="'+(projected<starts()[p.pos]?'loss':'')+'">Current depth: '+current+' '+esc(p.pos)+' · projected '+projected+' · target '+group()[p.pos]+'</b>'+
   (a.done?'<p>'+esc(p.status==='committed'?'Committed to '+p.winner:'Not signed')+'</p>':teams+'<div class="flex spread"><span>Points this week: <b>'+points+'</b> · total '+p.spent+'</span><div class="flex"><button '+(!points?'disabled':'')+' onclick="scoutAllocate('+p.id+',-5)">−5</button><button '+(left<5||points>=30?'disabled':'')+' onclick="scoutAllocate('+p.id+',5)">+5</button></div></div>')+'</div>'
  }).join('');
  return '<section class="panel"><div class="flex spread"><h2>Freshman recruiting</h2><span class="tag">'+(a.done?'Complete':'Week '+a.week+' of 4')+'</span></div><p>'+S.invited+'/'+a.limit+' commitments · '+(a.done?'Recruiting closed. Review your depth chart before Week 1.':left+' of '+scoutBudget()+' weekly points remaining')+'</p>'+
- '<p class="small muted">Local schools have an advantage. Coaching, playing time and CPU recruiting influence commitments. Percentages estimate current interest, not guarantees.</p><h3>Projected roster depth</h3><div class="flex">'+depth+'</div>'+
+ '<label>Annual freshman commitment limit'+(locked?'<b> '+a.limit+' (locked)</b>':select47(tryoutLimits28.filter(n=>n>=S.invited).map(n=>[n,n]),a.limit,'setTryoutLimit28(this.value)'))+'</label><p class="small muted">Local schools have an advantage. Coaching, playing time and CPU recruiting influence commitments. Percentages estimate current interest, not guarantees.</p><h3>Projected roster depth</h3><div class="flex">'+depth+'</div>'+
  (pending?'<p class="loss">Resolve '+pending+' outgoing transfer request(s) before advancing recruiting.</p>':'')+
  '<div class="formgrid"><label>Sort'+select47([['need','Roster need'],['ovr','Overall'],['pot','Potential'],['interest','Interest'],['position','Position']],scoutRecruitSort,'scoutRecruitSort=this.value;render()')+'</label><label>Position'+select47(['All',...Object.keys(group())].map(x=>[x,x]),scoutRecruitPos,'scoutRecruitPos=this.value;render()')+'</label></div>'+
  cards+(!cards?'<p>No prospects match this filter.</p>':'')+
@@ -4792,7 +4791,8 @@ finishPreseason25=function(){
   for(const [pos,min] of Object.entries(starts()))while(S.roster.filter(p=>p.pos===pos).length<min){
    const p=makePlayer(pos,9,team().base-10);S.roster.push(p);note(p.name+' joins as a local walk-on to fill a roster shortage.')
   }
-  autoLineup();save()
+  for(const [pos,min] of Object.entries(starts())){let count=S.roster.filter(p=>p.pos===pos&&p.starter).length;for(const p of S.roster.filter(p=>p.pos===pos&&!p.starter).sort((a,b)=>b.ovr-a.ovr)){if(count>=min)break;p.starter=true;count++}}
+  save()
  }
  return scoutFinishOriginal()
 };
