@@ -39,8 +39,8 @@ function simOne(){advance();refresh()}function simSeason(){if(S.phase==='done')r
 function upgrade(k){let lvl=k==='facilities'?S.facilities:S.staff[k];let cost=4+lvl*2;if(lvl>=5||S.budget<cost)return;S.budget-=cost;if(k==='facilities')S.facilities++;else S.staff[k]++;note(`${k[0].toUpperCase()+k.slice(1)} upgraded to level ${lvl+1}.`);refresh()}
 function lineup(id){let p=S.roster.find(p=>p.id===id);if(!p||p.starter)return;let current=line(p.pos).sort((a,b)=>a.ovr-b.ovr);if(current.length>=starts()[p.pos])current[0].starter=false;p.starter=true;refresh()}
 function invite(id){if(S.week!==0||S.invited>=2)return;let p=S.tryouts.find(p=>p.id===id);if(!p)return;S.roster.push(p);S.tryouts=S.tryouts.filter(p=>p.id!==id);S.invited++;note(`${p.name} joins the program through school tryouts.`);refresh()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}}function valid(x){return x&&x.version===1&&DATA[x.class]?.some(t=>t[0]===x.school)&&Array.isArray(x.roster)&&Array.isArray(x.teams)&&Array.isArray(x.rounds)&&Array.isArray(x.history)&&Array.isArray(x.results)&&x.staff&&x.career&&['regular','playoff','done'].includes(x.phase)&&Number.isInteger(x.week)&&Number.isInteger(x.seed)}
-function refresh(){save();render()}function loadSaved(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(x))S=x}catch(e){storageOK=false}}function exportSave(){if(!S)return;let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`RUS-Dynasty-${S.school.replace(/ /g,'-')}-${S.year}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function reset(){if(confirm('Erase this local career? Export a backup first if you want to keep it.')){try{localStorage.removeItem(KEY)}catch(e){}S=null;tab='HQ';render()}}
+function save(){try{localStorage.setItem(KEY,serializeCareer17(S));storageOK=true}catch(e){storageOK=false}}function valid(x){return x&&x.version===1&&DATA[x.class]?.some(t=>t[0]===x.school)&&Array.isArray(x.roster)&&Array.isArray(x.teams)&&Array.isArray(x.rounds)&&Array.isArray(x.history)&&Array.isArray(x.results)&&x.staff&&x.career&&['regular','playoff','done'].includes(x.phase)&&Number.isInteger(x.week)&&Number.isInteger(x.seed)}
+function refresh(){save();render()}function loadSaved(){try{let x=restoreCareer17(JSON.parse(localStorage.getItem(KEY)||'null'));if(valid(x))S=x}catch(e){storageOK=false}}function exportSave(){if(!S)return;let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`RUS-Dynasty-${S.school.replace(/ /g,'-')}-${S.year}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function reset(){if(confirm('Erase this local career? Export a backup first if you want to keep it.')){try{localStorage.removeItem(KEY)}catch(e){}S=null;tab='HQ';render()}}
 function choice(k,v){S[k]=v;refresh()}function goto(t){tab=t;render();window.scrollTo({top:0,behavior:'instant'})}const selectHTML=(label,key,options)=>`<div><label>${label}</label><select onchange="choice('${key}',this.value)">${options.map(v=>`<option ${S[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;const stat=(v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;const meter=(label,v)=>`<div class="flex spread"><b>${label}</b><b>${round(v)}</b></div><div class="bar"><i style="width:${clamp(v,0,100)}%"></i></div>`;
 function schoolOptions(c){return DATA[c].map(([n,r,w,l])=>`<option value="${esc(n)}" ${n==='Juab'?'selected':''}>${esc(n)} · ${w}–${l} · RPI ${r.toFixed(3)}</option>`).join('')}
 function welcome(){return `<div class="hero"><div class="eyebrow">The 2027 season starts here</div><h1>Take the reins.</h1><p>Choose a real Utah school and guide a fictional team through generations of high school football.</p></div><div class="grid"><section class="panel"><h2>New coaching career</h2><label>Coach name</label><input type="text" id="coach" value="Coach Henson" maxlength="40"><div class="formgrid"><div><label>Classification</label><select id="cls" onchange="document.getElementById('school').innerHTML=schoolOptions(this.value)">${Object.keys(DATA).map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Difficulty</label><select id="difficulty"><option>Standard</option><option>Rookie</option><option>Veteran</option></select></div></div><label>Program · 2026 regular-season record</label><select id="school">${schoolOptions('3A')}</select><p class="muted small">Rookie boosts your game rating by 3; Veteran reduces it by 3. Standard is neutral.</p><button class="primary" style="width:100%;margin-top:10px" onclick="newCareer(document.getElementById('cls').value,document.getElementById('school').value,document.getElementById('coach').value,document.getElementById('difficulty').value)">Start coaching career</button><button style="width:100%;margin-top:8px" onclick="document.getElementById('loadFile').click()">Import saved career</button></section><section class="panel"><div class="eyebrow">Your responsibilities</div><h2>From Friday nights to the Hall of Fame</h2><p>Build a depth chart, develop underclassmen, set your offensive scheme and defensive approach, manage program credits, scout school tryouts, and play every week or fast-forward an entire season.</p><div class="stats" style="grid-template-columns:repeat(2,1fr)">${stat('42','Real schools')}${stat('4','Classifications')}${stat('2027','First season')}${stat('∞','Career seasons')}</div><p class="notice">Real school names and 2026 RPI inputs. All players, ratings, schedules and future results are fictional game data. Not the official UHSAA playoff or RUS rating system.</p></section></div>${sources()}`}
@@ -696,11 +696,55 @@ let awardYear17=null,awardClass17=null;
 function awardsPage17(){
  const years=Object.keys(S.dynasty.years).map(Number).sort((a,b)=>b-a);if(!years.includes(awardYear17))awardYear17=S.year;if(!CLASSES.includes(awardClass17))awardClass17=S.class;
  const y=S.dynasty.years[awardYear17],a=awardsFor17(y,awardClass17);
- const full=y.complete&&a.total>0&&a.count===a.total;
+ const full=y.complete&&y.coverage==='full'&&a.total>0&&a.count===a.total;
  const title=full?'Final awards':y.complete?'Partial-season honors':'Award watch';
  const summary=p=>p?'<b>'+esc(p.name)+'</b><br><small>'+esc(p.school)+' · '+p.pos+' · '+p.gp+' games</small><br><small>'+p.pass+' pass · '+p.rush+' rush · '+p.rec+' rec · '+p.td+' TD · '+p.tackles+' Tkl</small>':'<p class="muted">Not enough data</p>';
  return '<section class="panel"><div class="eyebrow">RUS '+title+'</div><h2>All-State and MVP awards</h2><p>Class regular season and class playoffs only. Champions Cup is excluded from award voting. '+a.count+' of '+a.total+' statewide games have recorded box scores. Older missing stats are not recreated.</p><div class="formgrid"><div><label>Season</label><select onchange="awardYear17=Number(this.value);render()">'+years.map(v=>'<option '+(v===awardYear17?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Classification</label><select onchange="awardClass17=this.value;render()">'+CLASSES.map(v=>'<option '+(v===awardClass17?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div></section><div class="grid">'+[['Most valuable player',a.mvp],['Offensive player of the year',a.offense],['Defensive player of the year',a.defense]].map(([label,p])=>'<section class="panel"><div class="eyebrow">'+label+'</div>'+summary(p)+'</section>').join('')+'</div>'+a.teams.map((players,i)=>'<section class="panel"><h2>'+ (i===0?'First':'Second')+' team All-State</h2><div class="tablewrap"><table><thead><tr><th>Pos</th><th>Player</th><th>School</th><th>GP</th><th>Pass</th><th>Rush</th><th>Rec</th><th>TD</th><th>Tkl</th></tr></thead><tbody>'+players.map(p=>'<tr class="'+(p.school===S.school?'me':'')+'"><td>'+p.pos+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.school)+'</td><td>'+p.gp+'</td><td>'+p.pass+'</td><td>'+p.rush+'</td><td>'+p.rec+'</td><td>'+p.td+'</td><td>'+p.tackles+'</td></tr>').join('')+'</tbody></table></div><p class="small muted">Skill and defensive awards use production adjusted for games played. OL and K selections use recorded game ratings and participation because blocking and kicking stats are not tracked.</p></section>').join('')
 }
 
-document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;S=x;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});loadSaved();render();
+
+/* Compact browser storage: archived box scores, plain JSON export. */
+const boxCache17=new WeakMap();
+function packBoxes17(input){
+ if(!input)return '';
+ const dict=new Map(),out=[];let next=256,w=input[0];
+ for(let i=1;i<input.length;i++){const k=input[i],wk=w+k;if(dict.has(wk)){w=wk;continue}
+ out.push(String.fromCharCode((w.length===1?w.charCodeAt(0):dict.get(w))+32));
+ if(next<50000)dict.set(wk,next++);w=k}
+ out.push(String.fromCharCode((w.length===1?w.charCodeAt(0):dict.get(w))+32));return out.join('')
+}
+function unpackBoxes17(input){
+ if(!input)return '';
+ const dict=[],out=[];let next=256,w=String.fromCharCode(input.charCodeAt(0)-32);out.push(w);
+ for(let i=1;i<input.length;i++){const k=input.charCodeAt(i)-32;const entry=k<256?String.fromCharCode(k):k<next?dict[k]:k===next?w+w[0]:null;if(!entry)throw Error('Invalid compressed box scores');
+ out.push(entry);if(next<50000)dict[next++]=w+entry[0];w=entry}
+ return out.join('')
+}
+function boxesStorageGames17(y){return [...(y.official||[]),...(y.off||[]),...(y.cup?.rounds||[]).flatMap(r=>r.matches||[])]}
+function serializeCareer17(s){
+ if(!s?.dynasty)return JSON.stringify(s);
+ const years={};for(const [key,y] of Object.entries(s.dynasty.years)){
+  let packed=y.year!==s.year?boxCache17.get(y):undefined;
+  if(packed===undefined){
+   const list=boxesStorageGames17(y).map(g=>g.box17||null);
+   packed=list.some(Boolean)?packBoxes17(JSON.stringify(list)):'';
+   if(y.year!==s.year)boxCache17.set(y,packed)
+  }
+  years[key]={...y};delete years[key].packedBoxes17;if(packed)years[key].packedBoxes17=packed
+ }
+ return JSON.stringify({...s,dynasty:{...s.dynasty,years}},(k,v)=>k==='box17'?undefined:v)
+}
+function restoreCareer17(s){
+ if(!s?.dynasty)return s;
+ for(const y of Object.values(s.dynasty.years)){
+  if(!y.packedBoxes17)continue;
+  const boxes=JSON.parse(unpackBoxes17(y.packedBoxes17)),games=boxesStorageGames17(y);
+  for(let i=0;i<Math.min(boxes.length,games.length);i++)if(boxes[i])games[i].box17=boxes[i];
+  delete y.packedBoxes17;
+ }
+ const y=s.dynasty.years[s.year];if(y)for(let i=0;i<Math.min(s.results.length,y.official.length);i++)if(y.official[i].box17)s.results[i].box17=y.official[i].box17;
+ return s
+}
+
+document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;S=x;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});loadSaved();render();
 </script></body></html>
