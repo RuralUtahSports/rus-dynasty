@@ -4661,7 +4661,7 @@ function scoutRecruitState(){
   for(const n of teams){
    const own=n===S.school,t=S.world[n],rating=publicRating362(n,own?strength().overall:t.rating);
    const distance=geo50[n]&&geo50[home]?distance50(n,home):0;
-   weights[n]=Math.round(35+(n===home?30:0)+(Number(rating)||50)*.22-Math.min(15,distance*7)+r()*8)
+   weights[n]=Math.round(35+(n===home?55:0)+(Number(rating)||50)*.22-Math.min(15,distance*7)+r()*8)
   }
   return {id:p.id,name:p.name,pos:p.pos,ovr:p.ovr,pot:p.pot,home,teams,weights,spent:0,status:'open'}
  });
@@ -4691,6 +4691,7 @@ function scoutCommit(a){
  const y=archive17();y.scoutFreshmen??=[];
  for(const p of ranked){
   const player=S.tryouts.find(x=>x.id===p.id);if(!player||p.status!=='open')continue;
+  if(p.home===S.school&&p.spent===0&&random17('scout-local|'+scoutKey()+'|'+p.id)()<.80){p.status='uncommitted';continue}
   const teams=p.teams.filter(n=>n!==S.school||p.spent>0&&S.invited<a.limit);
   if(!teams.length){p.status='uncommitted';continue}
   const weights=teams.map(n=>scoutInterest(a,p,n,false)),r=random17('scout-sign|'+scoutKey()+'|'+p.id);let roll=r()*weights.reduce((s,v)=>s+v,0),winner=teams.at(-1);
@@ -4718,7 +4719,7 @@ function scoutAdvanceRecruit(auto=false){
  }
  if(auto&&scoutRemaining(a)>0){
   const best=a.list.filter(p=>p.status==='open').sort((p,q)=>(group()[q.pos]-scoutProjectedDepth(q.pos))-(group()[p.pos]-scoutProjectedDepth(p.pos))||q.pot-p.pot);
-  for(const p of best){const n=Math.min(15,30-(a.alloc[p.id]||0),scoutRemaining(a));if(n>0)a.alloc[p.id]=(a.alloc[p.id]||0)+n}
+  for(const p of best){const n=Math.min(30,30-(a.alloc[p.id]||0),scoutRemaining(a));if(n>0)a.alloc[p.id]=(a.alloc[p.id]||0)+n}
  }
  for(const p of a.list.filter(x=>x.status==='open')){
   const points=a.alloc[p.id]||0;p.spent+=points;p.weights[S.school]+=points*(1.4+scoutSkill('leadership')*.035);
@@ -4749,7 +4750,7 @@ function scoutRecruitPanel(){
   (a.done?'<p>'+esc(p.status==='committed'?'Committed to '+p.winner:'Not signed')+'</p>':teams+'<div class="flex spread"><span>Points this week: <b>'+points+'</b> · total '+p.spent+'</span><div class="flex"><button '+(!points?'disabled':'')+' onclick="scoutAllocate('+p.id+',-5)">−5</button><button '+(left<5||points>=30?'disabled':'')+' onclick="scoutAllocate('+p.id+',5)">+5</button></div></div>')+'</div>'
  }).join('');
  return '<section class="panel"><div class="flex spread"><h2>Freshman recruiting</h2><span class="tag">'+(a.done?'Complete':'Week '+a.week+' of 4')+'</span></div><p>'+S.invited+'/'+a.limit+' commitments · '+(a.done?'Recruiting closed. Review your depth chart before Week 1.':left+' of '+scoutBudget()+' weekly points remaining')+'</p>'+
- '<label>Annual freshman commitment limit'+(locked?'<b> '+a.limit+' (locked)</b>':select47(tryoutLimits28.filter(n=>n>=S.invited).map(n=>[n,n]),a.limit,'setTryoutLimit28(this.value)'))+'</label><p class="small muted">Local schools have an advantage. Coaching, playing time and CPU recruiting influence commitments. Percentages estimate current interest, not guarantees.</p><h3>Projected roster depth</h3><div class="flex">'+depth+'</div>'+
+ '<label>Annual freshman commitment limit'+(locked?'<b> '+a.limit+' (locked)</b>':select47(tryoutLimits28.filter(n=>n>=S.invited).map(n=>[n,n]),a.limit,'setTryoutLimit28(this.value)'))+'</label><p class="small muted">Local schools have an advantage. Local prospects you do not pursue may stay at their school without joining football. Coaching, playing time and CPU recruiting influence commitments. Percentages estimate current interest, not guarantees.</p><h3>Projected roster depth</h3><div class="flex">'+depth+'</div>'+
  (pending?'<p class="loss">Resolve '+pending+' outgoing transfer request(s) before advancing recruiting.</p>':'')+
  '<div class="formgrid"><label>Sort'+select47([['need','Roster need'],['ovr','Overall'],['pot','Potential'],['interest','Interest'],['position','Position']],scoutRecruitSort,'scoutRecruitSort=this.value;render()')+'</label><label>Position'+select47(['All',...Object.keys(group())].map(x=>[x,x]),scoutRecruitPos,'scoutRecruitPos=this.value;render()')+'</label></div>'+
  cards+(!cards?'<p>No prospects match this filter.</p>':'')+
