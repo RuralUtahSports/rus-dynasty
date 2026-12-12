@@ -53,8 +53,17 @@
  .newsFilters401{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
  .newsFilters401 button{padding:7px 9px;font-size:12px}
 }
-</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span id="rusRelease31" class="tag" style="color:#fff;border-color:#777">V4.0.1</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><!-- RUS_RELEASE_NOTES
-[{"version":"3.1","changes":["Automatic updates through the permanent game link."]},{"version":"3.2","changes":["Statewide archive, school profiles, statistical records and coaching careers."]},{"version":"3.3","changes":["Classification-aware competition, rankings and Champions Cup seeding."]},{"version":"3.4","changes":["Continue Coach and New Coach menu with three independent save slots."]},{"version":"3.4.1","changes":["Alphabetical school selection when starting a career."]},{"version":"3.4.2","changes":["Alphabetical team history directory and opponent records."]},{"version":"3.4.3","changes":["Searchable coaching directory and sortable career and season leaderboards."]},{"version":"3.5","changes":["13-tab team profiles modeled on the RUS basketball site, including rosters, records, opponents, playoffs and coaching history."]},{"version":"3.5.1","changes":["Clickable school names and logos open team profiles throughout the game."]},{"version":"3.5.2","changes":["Update notices now explain what changed, including releases you missed. Automatic updates display a brief recap when you reopen the game."]},{"version":"3.5.3","changes":["Opponent power ratings appear on schedules, including upcoming playoff and Cup matchups. New results preserve the opponent rating at kickoff; older unrecorded ratings are left blank."]},{"version":"3.6","changes":["New visual school picker displays all 42 schools with logos, 2026 records and starting ratings. Filter by classification, search or sort by rating.","Standard starting overall ratings are fixed for each school across new careers; randomly generated rosters are calibrated to the same baseline. Existing saves are unchanged."]},{"version":"3.6.1","changes":["Starting ratings now use full-season 2026 RUS Madden-style opponent-adjusted scoring, power ratings and Elo, including recorded playoff finals. School cards show recorded full-season results. Existing saves are unchanged."]},{"version":"3.6.2","changes":["One statewide team rating everywhere, including school selection, HQ, standings, schedules, school profiles and historical ratings. Individual player OVR remains separate; simulation and existing save data are unchanged."]},{"version":"3.6.3","changes":["Coaching directories, leaderboards and school profiles now display names without the repeated Coach prefix. Existing coaching identities and career records are unchanged."]},{"version":"3.7","changes":["Annual coaching carousel: job reviews, hot seats, firings, job offers, AI turnover and retirement. Coaching records follow the coach when accepting a new job.","School upgrades and players remain with their programs. AI roster depth is generated when taking over a school. Existing saves and historical coaching assignments are preserved."]},{"version":"3.7.1","changes":["Sortable head-to-head records with win percentage, wins, losses, games, average margin and points, plus opponent search. All recorded games include Champions Cup consistently."]},{"version":"3.7.2","changes":["A View bracket shortcut remains visible on HQ throughout the postseason, even after elimination and after the championship. Simulating playoff rounds from HQ now opens the bracket automatically."]},{"version":"3.7.3","changes":["One completed program upgrade per category each preseason. Prepay future levels, use +1 or +5 credit investments, and carry unused credits forward. Existing upgrade progress is preserved."]},{"version":"3.7.4","changes":["Coaches carry 25% of their unspent program credits when changing schools, rounded down. The remaining credits, staff, facilities and invested upgrade progress stay with the former program."]},{"version":"3.8","changes":["Choose a coaching archetype and develop four permanent personal skills to level 10. Earn career XP and skill points through season performance.","Coach skills, prepaid skill progress and all personal points follow the coach. School credits and facilities stay at the school. Existing coordinator levels and unused legacy credits convert to personal progression without changing past results."]},{"version":"3.8.1","changes":["Archetype specialty skills reach level 12 while other skills cap at 10. Specialty upgrades cost 25% less, rounded up.","Performance-based archetype XP bonuses are capped at 40 per season. Existing XP awards, investments, saves and school facilities are preserved."]},{"version":"4.0","changes":["Annual freshman talent cycles, limited preseason transfers, statewide RUS news, dynamic rivalries, coach milestones and awards, opponent scouting, and optional interactive quarter-by-quarter coaching.","Quick simulation and existing career archives remain available. Interactive games commit once through the existing results and statistics engine."]},{"version":"4.0.1","changes":["Mobile action bar and navigation reserve measured space so the bottom of every page can scroll clear of the controls. Game Day buttons stack cleanly on phones.","News wire prioritizes close games, upsets and milestones, with category filters, varied score-based headlines and fewer routine blowouts."]}]
+
+/* V4.1 game day */
+.liveScore41{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;background:var(--ink);color:var(--card);border-radius:10px;padding:14px 8px}
+.liveScore41 strong{display:block;font-size:36px;font-variant-numeric:tabular-nums;line-height:1.15}.liveScore41 small{color:#e4d9c7}.liveScore41 .schoolLink32{color:inherit}
+.liveField41{position:relative;height:32px;background:repeating-linear-gradient(90deg,#396a48 0%,#396a48 9.5%,#c8d8b8 9.5%,#c8d8b8 10%);border:2px solid #31583d;border-radius:5px;margin:8px 0}
+.liveBall41{position:absolute;top:3px;width:24px;height:22px;border-radius:50%;background:#f1d8ad;border:2px solid #71391f;transform:translateX(-50%)}
+.liveControls41{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.liveControls41 button{min-height:46px;white-space:normal}.liveLog41{max-height:360px;overflow:auto}
+.liveStats41{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;text-align:center;align-items:center;font-variant-numeric:tabular-nums}.liveStats41>div{padding:5px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.liveScore41 strong{font-size:32px}.liveScore41{gap:4px}.liveScore41 .brandLogo23{max-width:30px}.liveControls41 button{padding:9px 5px}.liveLog41{max-height:none}}
+</style></head><body><header><div class="shell"><div class="eyebrow">Rural Utah Sports · Football management</div><div class="mast">RUS DYNASTY</div><p style="color:#d7d1c8;margin-bottom:0">Build a program. Chase a title. Leave a legacy. <span id="rusRelease31" class="tag" style="color:#fff;border-color:#777">V4.1</span></p></div></header><main class="shell" id="app"></main><input type="file" accept="application/json,.json" id="loadFile" hidden><!-- RUS_RELEASE_NOTES
+[{"version":"3.1","changes":["Automatic updates through the permanent game link."]},{"version":"3.2","changes":["Statewide archive, school profiles, statistical records and coaching careers."]},{"version":"3.3","changes":["Classification-aware competition, rankings and Champions Cup seeding."]},{"version":"3.4","changes":["Continue Coach and New Coach menu with three independent save slots."]},{"version":"3.4.1","changes":["Alphabetical school selection when starting a career."]},{"version":"3.4.2","changes":["Alphabetical team history directory and opponent records."]},{"version":"3.4.3","changes":["Searchable coaching directory and sortable career and season leaderboards."]},{"version":"3.5","changes":["13-tab team profiles modeled on the RUS basketball site, including rosters, records, opponents, playoffs and coaching history."]},{"version":"3.5.1","changes":["Clickable school names and logos open team profiles throughout the game."]},{"version":"3.5.2","changes":["Update notices now explain what changed, including releases you missed. Automatic updates display a brief recap when you reopen the game."]},{"version":"3.5.3","changes":["Opponent power ratings appear on schedules, including upcoming playoff and Cup matchups. New results preserve the opponent rating at kickoff; older unrecorded ratings are left blank."]},{"version":"3.6","changes":["New visual school picker displays all 42 schools with logos, 2026 records and starting ratings. Filter by classification, search or sort by rating.","Standard starting overall ratings are fixed for each school across new careers; randomly generated rosters are calibrated to the same baseline. Existing saves are unchanged."]},{"version":"3.6.1","changes":["Starting ratings now use full-season 2026 RUS Madden-style opponent-adjusted scoring, power ratings and Elo, including recorded playoff finals. School cards show recorded full-season results. Existing saves are unchanged."]},{"version":"3.6.2","changes":["One statewide team rating everywhere, including school selection, HQ, standings, schedules, school profiles and historical ratings. Individual player OVR remains separate; simulation and existing save data are unchanged."]},{"version":"3.6.3","changes":["Coaching directories, leaderboards and school profiles now display names without the repeated Coach prefix. Existing coaching identities and career records are unchanged."]},{"version":"3.7","changes":["Annual coaching carousel: job reviews, hot seats, firings, job offers, AI turnover and retirement. Coaching records follow the coach when accepting a new job.","School upgrades and players remain with their programs. AI roster depth is generated when taking over a school. Existing saves and historical coaching assignments are preserved."]},{"version":"3.7.1","changes":["Sortable head-to-head records with win percentage, wins, losses, games, average margin and points, plus opponent search. All recorded games include Champions Cup consistently."]},{"version":"3.7.2","changes":["A View bracket shortcut remains visible on HQ throughout the postseason, even after elimination and after the championship. Simulating playoff rounds from HQ now opens the bracket automatically."]},{"version":"3.7.3","changes":["One completed program upgrade per category each preseason. Prepay future levels, use +1 or +5 credit investments, and carry unused credits forward. Existing upgrade progress is preserved."]},{"version":"3.7.4","changes":["Coaches carry 25% of their unspent program credits when changing schools, rounded down. The remaining credits, staff, facilities and invested upgrade progress stay with the former program."]},{"version":"3.8","changes":["Choose a coaching archetype and develop four permanent personal skills to level 10. Earn career XP and skill points through season performance.","Coach skills, prepaid skill progress and all personal points follow the coach. School credits and facilities stay at the school. Existing coordinator levels and unused legacy credits convert to personal progression without changing past results."]},{"version":"3.8.1","changes":["Archetype specialty skills reach level 12 while other skills cap at 10. Specialty upgrades cost 25% less, rounded up.","Performance-based archetype XP bonuses are capped at 40 per season. Existing XP awards, investments, saves and school facilities are preserved."]},{"version":"4.0","changes":["Annual freshman talent cycles, limited preseason transfers, statewide RUS news, dynamic rivalries, coach milestones and awards, opponent scouting, and optional interactive quarter-by-quarter coaching.","Quick simulation and existing career archives remain available. Interactive games commit once through the existing results and statistics engine."]},{"version":"4.0.1","changes":["Mobile action bar and navigation reserve measured space so the bottom of every page can scroll clear of the controls. Game Day buttons stack cleanly on phones.","News wire prioritizes close games, upsets and milestones, with category filters, varied score-based headlines and fewer routine blowouts."]},{"version":"4.1","changes":["Expanded Game Day: drive-by-drive coaching, live clock and possession, field position, fourth-down decisions, timeouts, halftime adjustments, live team statistics and archived drive recaps.","Quick simulation remains available. Existing quarter-mode games can finish using their original controls."]}]
 END_RUS_RELEASE_NOTES -->
 <script>
 'use strict';
@@ -84,7 +93,7 @@ function note(s){S.logs.unshift({year:S.year,text:s});S.logs=S.logs.slice(0,120)
 function matchRatings(g){function r(n){if(n===S.school)return strength();if(g.external===n)return {o:g.extRating,d:g.extRating,overall:g.extRating};let t=S.teams.find(t=>t.name===n);return {o:t.rating,d:t.rating,overall:t.rating}}return [r(g.home),r(g.away)]}
 function prediction(g){let [h,a]=matchRatings(g);let edge=(h.o+h.d-a.o-a.d)*.67+3;return {edge,home:1/(1+Math.exp(-edge/8))}}
 function score(mu){let raw=clamp(round(mu+normal()*8.8),0,77);let td=Math.floor(raw/7),rem=raw%7;return td*7+([0,0,3,3,3,6,6][rem])}
-function play(g){let [h,a]=matchRatings(g);let user=g.home===S.school||g.away===S.school;let swing=user&&S.risk==='Aggressive'?1.35:user&&S.risk==='Conservative'?.8:1;let common=normal()*3*swing;let hs=score(24+(h.o-a.d)*.82+1.5+common+normal()*3*swing),as=score(24+(a.o-h.d)*.82-1.5+common+normal()*3*swing);let ot=0;if(hs===as){if(rng()<prediction(g).home)hs+=pick([3,6,7]);else as+=pick([3,6,7]);ot=1}const live=consumeLive40(g);if(live){hs=live.hs;as=live.as;ot=live.ot}let winner=hs>as?g.home:g.away;let result={...g,hs,as,winner,ot,pregame353:[h,a].map((r,i)=>round(r.overall+(offset33(g.home)===offset33(g.away)?offset33(i?g.away:g.home):0))),week:S.week+1,stage:S.phase==='playoff'?stageName(S.playoffTeams.length):'Regular'};for(let [name,pf,pa] of [[g.home,hs,as],[g.away,as,hs]]){if(name===g.external)continue;let t=S.teams.find(t=>t.name===name);if(!t)continue;if(pf>pa)t.w++;else t.l++;t.pf+=pf;t.pa+=pa;if(g.kind==='league'){if(pf>pa)t.cw++;else t.cl++;t.cpd+=pf-pa}if(name!==S.school){let expected=name===g.home?prediction(g).edge:-prediction(g).edge;t.rating=clamp(t.rating+clamp((pf-pa-expected)*.035,-1.1,1.1),40,98)}}S.results.push(result);if(user){let pf=g.home===S.school?hs:as,pa=g.home===S.school?as:hs;let win=pf>pa;if(win)S.career.w++;else S.career.l++;S.morale=clamp(S.morale+(win?5:-6),25,100);playerStats(pf,pa);S.last=result;note(`${S.school} ${win?'defeats':'falls to'} ${g.home===S.school?g.away:g.home}, ${pf}–${pa}${ot?' (OT)':''}.`)}return result}
+function play(g){let [h,a]=matchRatings(g);let user=g.home===S.school||g.away===S.school;let swing=user&&S.risk==='Aggressive'?1.35:user&&S.risk==='Conservative'?.8:1;let common=normal()*3*swing;let hs=score(24+(h.o-a.d)*.82+1.5+common+normal()*3*swing),as=score(24+(a.o-h.d)*.82-1.5+common+normal()*3*swing);let ot=0;if(hs===as){if(rng()<prediction(g).home)hs+=pick([3,6,7]);else as+=pick([3,6,7]);ot=1}const live=consumeLive40(g);if(live){hs=live.hs;as=live.as;ot=live.ot}let winner=hs>as?g.home:g.away;let result={...g,hs,as,winner,ot,...(live?.recap?{liveRecap41:live.recap}:{}),pregame353:[h,a].map((r,i)=>round(r.overall+(offset33(g.home)===offset33(g.away)?offset33(i?g.away:g.home):0))),week:S.week+1,stage:S.phase==='playoff'?stageName(S.playoffTeams.length):'Regular'};for(let [name,pf,pa] of [[g.home,hs,as],[g.away,as,hs]]){if(name===g.external)continue;let t=S.teams.find(t=>t.name===name);if(!t)continue;if(pf>pa)t.w++;else t.l++;t.pf+=pf;t.pa+=pa;if(g.kind==='league'){if(pf>pa)t.cw++;else t.cl++;t.cpd+=pf-pa}if(name!==S.school){let expected=name===g.home?prediction(g).edge:-prediction(g).edge;t.rating=clamp(t.rating+clamp((pf-pa-expected)*.035,-1.1,1.1),40,98)}}S.results.push(result);if(user){let pf=g.home===S.school?hs:as,pa=g.home===S.school?as:hs;let win=pf>pa;if(win)S.career.w++;else S.career.l++;S.morale=clamp(S.morale+(win?5:-6),25,100);playerStats(pf,pa);S.last=result;note(`${S.school} ${win?'defeats':'falls to'} ${g.home===S.school?g.away:g.home}, ${pf}–${pa}${ot?' (OT)':''}.`)}return result}
 function distribute(total,arr,key,stats){if(!arr.length)return;let weights=arr.map(p=>p.ovr*rand(.55,1.5)),sum=weights.reduce((a,b)=>a+b,0),remaining=total;arr.forEach((p,i)=>{let val=i===arr.length-1?remaining:Math.min(remaining,round(total*weights[i]/sum));remaining-=val;stats[p.id][key]+=val})}
 function playerStats(pf,pa){let all=S.roster.filter(p=>p.starter),st=Object.fromEntries(all.map(p=>[p.id,initStats()]));let q=line('QB'),rb=line('RB'),wr=line('WR'),yds=round(clamp(195+pf*5+normal()*45,75,650)),ratio={'Balanced':.50,'Air Raid':.73,'Power Run':.30,'Option':.23}[S.scheme],pass=round(yds*ratio),rush=yds-pass;distribute(pass,q,'pass',st);distribute(pass,[...wr,...rb],'rec',st);distribute(rush,[...rb,...q],'rush',st);distribute(Math.floor(pf/7),[...rb,...wr,...q],'td',st);distribute(round(clamp(42+pa*.45+normal()*7,25,85)),[...line('DL'),...line('LB'),...line('DB')],'tackles',st);all.forEach(p=>{st[p.id].games=1;addStats(p.stats,st[p.id]);addStats(p.career,st[p.id]);p.energy=clamp(p.energy-int(8,18)-(S.risk==='Aggressive'?4:0),50,100)})}
 function train(bye){let f=S.focus;for(const p of S.roster){let hit=f==='Balanced'||f==='Offense'&&['QB','RB','WR','OL'].includes(p.pos)||f==='Defense'&&['DL','LB','DB'].includes(p.pos)||f==='Youth'&&p.yr<=10;let chance=(hit?.16:.055)+(S.staff.development-1)*.015+(S.facilities-1)*.01;if(f==='Recovery')chance=.07;if(rng()<chance*(p.ovr>=94?.12:p.ovr>=88?.32:p.ovr>=80?.62:1)&&p.ovr<p.pot)p.ovr++;p.energy=clamp(p.energy+(bye?25:f==='Recovery'?22:13)+(S.facilities-1)*2,50,100)}if(bye)S.morale=clamp(S.morale+2,25,100)}
@@ -407,7 +416,7 @@ function cupAdvance(){
   const classes=S.dynasty.years[S.year].classes,h=shiftStrength33(home===S.school?strength():{o:cup.ratings[home],d:cup.ratings[home]},home,classes),a=shiftStrength33(away===S.school?strength():{o:cup.ratings[away],d:cup.ratings[away]},away,classes);
   let hs=score(24+(h.o-a.d)*.82),as=score(24+(a.o-h.d)*.82),ot=0;
   if(hs===as){if(rng()<1/(1+Math.exp(-((h.o+h.d-a.o-a.d)*.67)/8)))hs+=pick([3,6,7]);else as+=pick([3,6,7]);ot=1}
-  const live=consumeLive40({home,away,kind:'cup'});if(live){hs=live.hs;as=live.as;ot=live.ot}const winner=hs>as?home:away;matches.push({home,away,hs,as,winner,ot,stage,pregame353:[round(h.overall),round(a.overall)]});winners.push(winner);
+  const live=consumeLive40({home,away,kind:'cup'});if(live){hs=live.hs;as=live.as;ot=live.ot}const winner=hs>as?home:away;matches.push({home,away,hs,as,winner,ot,stage,...(live?.recap?{liveRecap41:live.recap}:{}),pregame353:[round(h.overall),round(a.overall)]});winners.push(winner);
  }
  cup.rounds.push({stage,matches,byes});cup.slots=winners;
  if(winners.length===1){cup.champion=winners[0];note(cup.champion+' wins the '+S.year+' Champions Cup.')}
@@ -2563,7 +2572,7 @@ function quarter40(off,def,fourth,clock){
  if(m.q===4&&m.hs===m.as){m.ot=1;if(rand()<clamp(.5+(h.overall-a.overall)*.012,.15,.85))m.hs+=3;else m.as+=3}
  refresh()
 }
-function consumeLive40(g){if(!committing40||committing40.g.home!==g.home||committing40.g.away!==g.away||(committing40.g.kind==='cup')!==(g.kind==='cup'))return null;const m=committing40;committing40=null;return {hs:m.hs,as:m.as,ot:m.ot}}
+function consumeLive40(g){if(!committing40||committing40.g.home!==g.home||committing40.g.away!==g.away||(committing40.g.kind==='cup')!==(g.kind==='cup'))return null;const m=committing40;committing40=null;return {hs:m.hs,as:m.as,ot:m.ot,recap:m.mode41?{drives:m.drives,stats:m.stats,quarters:m.quarters,ot:m.ot}:null}}
 function finalizeLive40(){
  const z=living40(),m=z.live,g=upcoming40();if(!m||m.q!==4||!g||liveKey40(g)!==m.key||z.committed.includes(m.key))return;
  const backup=JSON.stringify(S),before=S.year+'|'+S.week+'|'+S.phase;
@@ -2608,6 +2617,150 @@ render=function(){
  if(nav&&actions&&typeof ResizeObserver==='function'){dockObserver401=new ResizeObserver(measureDock401);dockObserver401.observe(nav);dockObserver401.observe(actions)}
 };
 if(typeof window.addEventListener==='function')window.addEventListener('resize',measureDock401);
+
+
+/* V4.1 — interactive possession engine. Simulation state is isolated until final commit. */
+const oldBegin41=beginLive40,oldLivePage41=livePage40;
+function liveSide41(m,i){return i===0?m.g.home:m.g.away}
+function userSide41(m){return m.g.home===S.school?0:1}
+function emptyStats41(){return {drives:0,yards:0,td:0,fg:0,to:0,stops:0,seconds:0,fourth:0,converted:0}}
+function rand41(m){return random17(m.seed41+'|'+m.seq++)}
+function time41(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function field41(x){return x===50?'Midfield':x<50?'Own '+x:'Opp '+(100-x)}
+function addPoints41(m,i,p){if(i===0)m.hs+=p;else m.as+=p;if(!m.ot)m.quarters[m.period-1][i===0?'hs':'as']+=p;else{m.otScore??={hs:0,as:0};m.otScore[i===0?'hs':'as']+=p}}
+function log41(m,i,text,kind='drive',yards=0){m.drives.push({period:m.ot?'OT '+m.ot:m.period,clock:m.ot?'—':time41(m.clock),team:liveSide41(m,i),text,kind,yards,hs:m.hs,as:m.as})}
+function beginLive40(){
+ const g=upcoming40();if(!g||!ready22())return;
+ const z=living40();if(z.live){goto('Game Day');return}
+ const [h,a]=matchupRatings40(g),seed41='drive41|'+S.seed+'|'+liveKey40(g),r=random17(seed41),opening=r()<.5?0:1;
+ z.live={mode41:true,key:liveKey40(g),g:{...g},ratings:[h,a],seed41,seq:0,q:0,period:1,clock:720,hs:0,as:0,ot:0,opening,poss:opening,field:25,quarters:Array.from({length:4},()=>({hs:0,as:0})),drives:[],stats:[emptyStats41(),emptyStats41()],timeouts:[3,3],scheme:S.scheme,defense:S.defense,tempo:'Normal',pending:null,halftime:false,fit:Object.fromEntries(['QB','RB','WR','OL','DL','LB','DB'].map(p=>[p,ratePos(p)])),otPoss:0};
+ tab='Game Day';refresh()
+}
+function fit41(m,choice,def=false){
+ const f=m.fit;
+ if(def)return choice==='Pressure'?clamp((f.DL-f.DB)*.15,-3,3):choice==='Coverage'?clamp((f.DB-f.DL)*.15,-3,3):0;
+ return choice==='Air Raid'?clamp((f.QB+f.WR-2*f.RB)*.11,-3,4):choice==='Power Run'?clamp((f.RB+f.OL-f.QB-f.WR)*.11,-3,4):choice==='Option'?clamp((f.QB+f.RB-2*f.WR)*.09,-3,4):0
+}
+function endDrive41(m,nextField){
+ const old=m.poss;m.pending=null;
+ if(m.ot){
+  m.otPoss++;
+  if(m.otPoss%2===0){
+   if(m.hs!==m.as){m.q=4;return}
+   m.ot++;
+   // Alternate first possession each overtime round.
+   m.poss=1-m.otFirst;m.otFirst=m.poss;
+  }else m.poss=1-old;
+  m.field=75;return;
+ }
+ m.poss=1-old;m.field=clamp(Math.round(nextField),1,99);
+ if(m.clock===0)endPeriod41(m)
+}
+function endPeriod41(m){
+ if(m.pending||m.clock>0||m.ot||m.q===4)return;
+ m.q=m.period;
+ if(m.period===2){m.halftime=true;return}
+ if(m.period===4){
+  if(m.hs===m.as){m.ot=1;m.q=3;m.otFirst=1-m.opening;m.poss=m.otFirst;m.field=75;m.otPoss=0}
+  return;
+ }
+ m.period++;m.clock=720;
+}
+function halftime41(off,def){
+ const m=living40().live;if(!m?.mode41||!m.halftime||!['Balanced','Air Raid','Power Run','Option'].includes(off)||!['Balanced','Coverage','Pressure'].includes(def))return;
+ m.scheme=off;m.defense=def;m.halftime=false;m.period=3;m.clock=720;m.poss=1-m.opening;m.field=25;m.timeouts=[3,3];refresh()
+}
+function tick41(m,seconds){if(m.ot)return;const elapsed=Math.min(m.clock,Math.max(0,Math.round(seconds)));m.clock-=elapsed;m.stats[m.poss].seconds+=elapsed}
+function completeDrive41(m,kind,points,yards,next,text){
+ const i=m.poss,s=m.stats[i];s.drives++;s.yards+=Math.max(0,yards);
+ if(kind==='td')s.td++;if(kind==='fg')s.fg++;if(kind==='turnover')s.to++;
+ if(points)addPoints41(m,i,points);else m.stats[1-i].stops++;
+ log41(m,i,text,kind,yards);endDrive41(m,next)
+}
+function drive41(choice,tempo){
+ const m=living40().live,g=upcoming40();if(!m?.mode41||!g||m.key!==liveKey40(g)||m.q===4||m.halftime||m.pending)return;
+ const i=m.poss,u=userSide41(m),own=m.ratings[i],opp=m.ratings[1-i],off=i===u,rand=rand41(m);
+ if(off&&!['Balanced','Air Raid','Power Run','Option'].includes(choice))return;
+ if(!off&&!['Balanced','Coverage','Pressure'].includes(choice))return;
+ if(!['Normal','Drain clock','Hurry up'].includes(tempo))return;
+ if(off)m.scheme=choice;else m.defense=choice;m.tempo=tempo;
+ const edge=own.o-opp.d+(off?fit41(m,choice):-fit41(m,choice,true)),field=m.field,need=100-field;
+ const pace=tempo==='Drain clock'?1.3:tempo==='Hurry up'?.68:1;
+ const risky=off&&choice==='Air Raid'||!off&&choice==='Pressure';
+ const turnover=clamp(.105-edge*.002+(risky?.035:0),.025,.24);
+ const td=clamp(.28+edge*.009+(field-25)*.005,.06,.80);
+ const r=rand();
+ // Drive outcomes are conditional on field position and ratings; the user chooses strategy on either side.
+ if(r<turnover){const yards=Math.min(need-1,Math.max(0,Math.round(rand()*30)));tick41(m,(50+rand()*90)*pace);completeDrive41(m,'turnover',0,yards,100-field-yards,'Turnover — '+liveSide41(m,1-i)+' takes over.');}
+ else if(r<turnover+td){tick41(m,(95+rand()*100)*pace);completeDrive41(m,'td',7,need,25,'Touchdown! Extra point good. '+need+'-yard drive.');}
+ else{
+  const yards=Math.min(need-1,Math.max(0,Math.round(10+rand()*43+edge*.35))),spot=field+yards;
+  tick41(m,(85+rand()*100)*pace);
+  if(m.clock===0&&!m.ot){completeDrive41(m,'end',0,yards,25,'Drive ends as the quarter expires.');}
+  else{
+   const distance=1+Math.floor(rand()*8);
+   m.pending={spot,yards,distance};
+   log41(m,i,'Drive stalls at '+field41(spot)+' · 4th & '+distance,'decision',yards);
+   if(!off){const action=spot>=65?'Kick field goal':(spot>=48&&distance<=3)||m.ot?'Go for it':'Punt';fourth41(action,true);return}
+  }
+ }
+ refresh()
+}
+function fourth41(action,automatic=false){
+ const m=living40().live;if(!m?.mode41||!m.pending||m.q===4)return;
+ const i=m.poss,u=userSide41(m),p=m.pending;if(!automatic&&i!==u)return;
+ if(!['Punt','Kick field goal','Go for it'].includes(action)||action==='Punt'&&m.ot||action==='Kick field goal'&&p.spot<55)return;
+ const rand=rand41(m),edge=m.ratings[i].o-m.ratings[1-i].d,stat=m.stats[i];tick41(m,automatic?18:12);
+ if(action==='Punt'){const next=clamp(100-p.spot-35-Math.floor(rand()*12),20,99);completeDrive41(m,'punt',0,p.yards,next,'Punt — '+liveSide41(m,1-i)+' starts at '+field41(next)+'.')}
+ else if(action==='Kick field goal'){
+  const distance=117-p.spot,kick=clamp(.93-(distance-25)*.018,.13,.96);
+  if(rand()<kick)completeDrive41(m,'fg',3,p.yards,25,distance+'-yard field goal is good.');
+  else completeDrive41(m,'miss',0,p.yards,100-p.spot,'Missed '+distance+'-yard field goal.');
+ }else{
+  stat.fourth++;
+  if(rand()<clamp(.65-p.distance*.047+edge*.009,.12,.87)){
+   stat.converted++;
+   const gain=Math.min(100-p.spot,p.distance+Math.floor(rand()*12));tick41(m,25);
+   if(p.spot+gain>=100){completeDrive41(m,'td',7,p.yards+gain,25,'Fourth-down conversion goes for a touchdown!')}
+   else if(rand()<clamp(.35+edge*.008+(p.spot+gain-50)*.009,.1,.80)){tick41(m,45);completeDrive41(m,'td',7,100-m.field,25,'Fourth-down conversion keeps drive alive — touchdown!')}
+   else if(p.spot+gain>=65&&rand()<.72){completeDrive41(m,'fg',3,p.yards+gain,25,'Fourth-down conversion leads to a field goal.')}
+   else{completeDrive41(m,'downs',0,p.yards+gain,100-p.spot-gain,'Converted fourth down, but the drive ends on downs.')}
+  }else completeDrive41(m,'downs',0,p.yards,100-p.spot,'Stopped on fourth down — turnover on downs.');
+ }
+ refresh()
+}
+function timeout41(){
+ const m=living40().live;if(!m?.mode41||m.ot||m.halftime||m.q===4)return;
+ const u=userSide41(m);if(!m.timeouts[u]||m.timeoutUsed)return;
+ m.timeouts[u]--;m.timeoutUsed=true;log41(m,u,'Timeout called. Next drive uses hurry-up tempo.','timeout');refresh()
+}
+const driveBase41=drive41;
+drive41=function(choice,tempo){const m=living40().live;if(m?.timeoutUsed&&!m.pending&&!m.halftime&&m.q!==4){m.timeoutUsed=false;tempo='Hurry up'}return driveBase41(choice,tempo)};
+function teamLiveStats41(stats,away,home){
+ const metrics=[['Drives','drives'],['Offensive yards','yards'],['Touchdowns','td'],['Field goals','fg'],['Giveaways','to'],['Defensive stops','stops'],['Possession time','seconds'],['4th down conversions','converted']];
+ return '<div class="liveStats41"><div><b>'+esc(away)+'</b></div><div></div><div><b>'+esc(home)+'</b></div>'+metrics.map(([n,k])=>'<div>'+ (k==='seconds'?time41(stats[1][k]):k==='converted'?stats[1].converted+'/'+stats[1].fourth:stats[1][k])+'</div><div class="small muted">'+n+'</div><div>'+(k==='seconds'?time41(stats[0][k]):k==='converted'?stats[0].converted+'/'+stats[0].fourth:stats[0][k])+'</div>').join('')+'</div>'
+}
+function liveLog41(drives){return '<div class="liveLog41">'+drives.slice().reverse().map(d=>'<div class="rowcard"><small> '+(typeof d.period==='number'?'Q'+d.period:d.period)+' · '+esc(d.clock)+' · '+esc(d.team)+'</small><p><b>'+esc(d.text)+'</b><br>'+d.as+'–'+d.hs+'</p></div>').join('')+'</div>'}
+function livePage40(){
+ const m=living40().live,g=upcoming40();if(m&&!m.mode41)return oldLivePage41();
+ if(!m){if(!g)return oldLivePage41();return '<section class="panel"><div class="eyebrow">Interactive Game Day</div><h2>'+schoolName23(g.away)+' at '+schoolName23(g.home)+'</h2><p>Coach each possession. Call offensive and defensive schemes, manage the clock and decide what to do on fourth down. Other games in the round use quick simulation.</p><div class="flex liveButtons401"><button class="primary" onclick="beginLive40()">Kickoff</button><button onclick="goto(\'Scouting\')">Scouting report</button><button onclick="goto(\'HQ\')">Quick sim instead</button></div></section>'}
+ if(!g||m.key!==liveKey40(g))return oldLivePage41();
+ const u=userSide41(m),off=m.poss===u,done=m.q===4,period=done?'FINAL':m.halftime?'HALFTIME':m.ot?'OT '+m.ot:'Q'+m.period+' · '+time41(m.clock);
+ const select=(id,values,v)=>'<select id="'+id+'">'+values.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>';
+ const scoreboard='<div class="liveScore41"><div>'+schoolName23(m.g.away)+'<strong>'+m.as+'</strong><small>Away</small></div><div><b>'+period+'</b><br><small>'+(!done&&!m.halftime?esc(liveSide41(m,m.poss))+' ball':'')+'</small></div><div>'+schoolName23(m.g.home)+'<strong>'+m.hs+'</strong><small>Home</small></div></div><div class="tablewrap"><table><thead><tr><th>Team</th>'+m.quarters.map((q,i)=>'<th>Q'+(i+1)+'</th>').join('')+(m.ot?'<th>OT</th>':'')+'<th>Final</th></tr></thead><tbody>'+[1,0].map(i=>'<tr><td>'+esc(liveSide41(m,i))+'</td>'+m.quarters.map(q=>'<td>'+q[i?'as':'hs']+'</td>').join('')+(m.ot?'<td>'+(m.otScore?.[i?'as':'hs']||0)+'</td>':'')+'<td><b>'+m[i?'as':'hs']+'</b></td></tr>').join('')+'</tbody></table></div>';
+ let controls='';
+ if(done)controls='<h2>Final whistle</h2><p>'+esc(m.hs>m.as?m.g.home:m.g.away)+' wins. Commit the game once to advance the statewide schedule.</p><button class="primary" onclick="finalizeLive40()">Commit final result</button>';
+ else if(m.halftime)controls='<h2>Halftime adjustments</h2><div class="formgrid"><div><label>Offense</label>'+select('halfOff41',['Balanced','Air Raid','Power Run','Option'],m.scheme)+'</div><div><label>Defense</label>'+select('halfDef41',['Balanced','Coverage','Pressure'],m.defense)+'</div></div><button class="primary" onclick="halftime41(document.getElementById(\'halfOff41\').value,document.getElementById(\'halfDef41\').value)">Start second half</button>';
+ else{
+  const spot=m.pending?.spot??m.field;
+  controls='<div class="flex spread"><b>'+esc(liveSide41(m,m.poss))+' possession</b><b>'+field41(spot)+'</b></div><div class="liveField41"><div class="liveBall41" style="left:'+clamp(spot,5,95)+'%"></div></div><p class="small muted">Your timeouts: '+m.timeouts[u]+' · '+(m.ot?'Alternating possessions from opponent 25':'12-minute quarters')+'</p>';
+  if(m.pending)controls+='<h2>4th & '+m.pending.distance+'</h2><p>Choose how to finish the drive.</p><div class="liveControls41"><button class="primary" onclick="fourth41(\'Go for it\')">Go for it</button><button '+(m.pending.spot<55?'disabled':'')+' onclick="fourth41(\'Kick field goal\')">Kick '+(117-m.pending.spot)+'-yd field goal</button><button '+(m.ot?'disabled':'')+' onclick="fourth41(\'Punt\')">Punt</button></div>';
+  else controls+='<h2>'+(off?'Call your offense':'Call your defense')+'</h2><div class="formgrid"><div><label>Scheme</label>'+select('driveChoice41',off?['Balanced','Air Raid','Power Run','Option']:['Balanced','Coverage','Pressure'],off?m.scheme:m.defense)+'</div><div><label>Tempo</label>'+select('driveTempo41',['Normal','Drain clock','Hurry up'],m.tempo)+'</div></div><div class="liveControls41"><button class="primary" onclick="drive41(document.getElementById(\'driveChoice41\').value,document.getElementById(\'driveTempo41\').value)">Simulate '+(off?'your drive':'defensive possession')+'</button><button '+(!m.timeouts[u]||m.timeoutUsed||m.ot?'disabled':'')+' onclick="timeout41()">Call timeout</button></div>';
+ }
+ return '<section class="panel"><div class="eyebrow">Live Game Day · '+S.year+'</div>'+scoreboard+'<div style="margin-top:14px">'+controls+'</div></section><section class="panel"><h2>'+(m.halftime?'Halftime statistics':'Live drive statistics')+'</h2>'+teamLiveStats41(m.stats,m.g.away,m.g.home)+'<p class="small muted">Drive-level stats reflect interactive possessions. Individual box scores are generated by the existing postgame statistics engine.</p></section><section class="panel"><h2>Drive tracker</h2>'+(m.drives.length?liveLog41(m.drives):'<p>Kickoff is ready.</p>')+'<button onclick="cancelLive40()">Discard uncommitted game</button></section>'
+}
+const header41=gameHeader20;
+gameHeader20=function(y,g){return header41(y,g)+(g.liveRecap41?'<section class="panel"><details><summary><b>Interactive game recap</b></summary>'+teamLiveStats41(g.liveRecap41.stats,g.away,g.home)+liveLog41(g.liveRecap41.drives)+'</details></section>':'')};
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;if(!S&&!slotInfo34(activeSlot34).empty)throw Error('Choose an empty career slot');S=x;menu34=false;newSlot34=null;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});render();showInstalled352();startRelease31();
 </script></body></html>
