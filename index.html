@@ -5344,4 +5344,62 @@ edition48=function(y,games){
 };
 
 document.getElementById('loadFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=restoreCareer17(JSON.parse(await f.text()));if(!valid(x))throw new Error('Not a valid RUS Dynasty v1 save');if(S&&!confirm('Replace the current career with this imported save?'))return;if(!S&&!slotInfo34(activeSlot34).empty)throw Error('Choose an empty career slot');S=x;menu34=false;newSlot34=null;tab='HQ';refresh()}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});boot45();
-</script></body></html>
+</script>
+<script>
+/* RUS Dynasty: optional, first-party usage analytics. No game/save data is sent. */
+(function(){
+  'use strict';
+  const id='G-D0J69TYYLZ', key='rusDynastyAnalyticsConsentV1';
+  let choice=null, loaded=false;
+  try { choice=localStorage.getItem(key); } catch(e) {}
+  function enable(){
+    window['ga-disable-'+id]=false;
+    if(loaded){
+      window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      return;
+    }
+    loaded=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js',new Date());
+    window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'rus_dynasty',cookie_path:'/rus-dynasty/',page_location:location.origin+location.pathname});
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+    document.head.appendChild(script);
+  }
+  function disable(){
+    window['ga-disable-'+id]=true;
+    if(loaded) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  }
+  const banner=document.createElement('section');
+  banner.setAttribute('aria-label','Optional analytics');
+  banner.className='shell';
+  banner.style.cssText='padding-top:12px;padding-bottom:0;';
+  banner.innerHTML='<div class="panel" style="margin-bottom:0"><strong>Help improve RUS Dynasty</strong><p class="small">Allow optional Google Analytics cookies to measure visits, devices and engagement? We do not send coach names or saved career contents. You can decline and keep playing, or change your choice anytime. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-analytics="yes">Allow analytics</button><button type="button" data-analytics="no">Decline</button></div></div>';
+  const app=document.getElementById('app');
+  app.parentNode.insertBefore(banner,app);
+  const footer=document.createElement('footer');
+  footer.className='shell';
+  footer.style.cssText='text-align:center;padding-bottom:16px;';
+  const settings=document.createElement('button');
+  settings.type='button';
+  settings.style.cssText='font-size:12px;padding:5px 10px;';
+  settings.textContent='Analytics privacy settings';
+  footer.appendChild(settings);
+  document.body.appendChild(footer);
+  function apply(value){
+    choice=value;
+    try{localStorage.setItem(key,value);}catch(e){}
+    if(value==='yes')enable();else disable();
+    banner.hidden=true;
+  }
+  banner.querySelector('[data-analytics="yes"]').addEventListener('click',function(){apply('yes');});
+  banner.querySelector('[data-analytics="no"]').addEventListener('click',function(){apply('no');});
+  settings.addEventListener('click',function(){banner.hidden=false;banner.scrollIntoView({block:'nearest'});banner.querySelector('button').focus({preventScroll:true});});
+  banner.hidden=choice==='yes'||choice==='no';
+  if(choice==='yes')enable();else disable();
+})();
+</script>
+</body></html>
