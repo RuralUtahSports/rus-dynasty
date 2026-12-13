@@ -11,9 +11,9 @@ const test =
   "const check=(v,m)=>{if(!v)throw Error(m)};\n" +
   "newCareer('3A','Juab','Scout test','Rookie');set50('mode',2);setTryoutLimit28(10);\n" +
   "check(Object.keys(S.world).length===116,'world count');\n" +
-  "let a=scoutRecruitState();check(a.limit===10&&a.list.length>=12,'configured intake');\n" +
-  "check(scoutRecruitPanel().includes('Current depth:'),'depth UI');\n" +
-  "scoutAllocate(a.list[0].id,15);check(scoutRemaining(a)===scoutBudget()-15,'weekly budget');\n" +
+  "let a=scoutRecruitState();check(a.limit===10&&a.list.length>900,'configured intake and statewide pool');check(new Set(a.list.map(p=>p.id)).size===a.list.length,'unique prospects');check(a.list.every(p=>market52Boost(p,p.home)===.4&&Object.keys(S.world).every(n=>market52Distance(p,p.home)<=market52Distance(p,n)+.000001)),'closest hometown bonus');\n" +
+  "market52Tab='roster';check(scoutRecruitPanel().includes('Current depth:'),'depth UI');market52Tab='recruits';\n" +
+  "scoutAllocate(a.list[0].id,15);check(scoutRemaining(a)===scoutBudget()-15,'weekly budget');check(a.targets.includes(a.list[0].id),'automatic target');market52Profile=a.list[0].id;check(scoutRecruitPanel().includes('type=\"range\"'),'slider UI');market52Profile=null;\n" +
   "S=restoreCareer17(JSON.parse(serializeCareer17(S)));a=scoutRecruitState();check(a.alloc[a.list[0].id]===15,'save round trip');\n" +
   "const seasons=[];for(let i=0;i<2;i++){const year=S.year,school=S.school,rec=scoutRecruitState();\n" +
   "for(let j=0;j<4;j++)check(scoutAdvanceRecruit(true),'recruit week');check(rec.done&&S.invited<=rec.limit,'intake cap');\n" +
