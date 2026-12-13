@@ -5166,8 +5166,9 @@ review37=function(){
  return r
 };
 // Career snapshots aggregate only recorded box scores and verified roster grades.
+const legacy53SeasonCache=new WeakMap();
 function legacy53Season(y){
- if(y.legacy53Season)return y.legacy53Season;
+ if(legacy53SeasonCache.has(y))return legacy53SeasonCache.get(y);
  const rows=seasonPlayers32(y).players,aw=awardData17(y),honors={};
  for(const cls of CLASSES){
   const pool=aw.all.filter(p=>p.cls===cls&&!['OL','K'].includes(p.pos)).sort((a,b)=>b.score-a.score||b.rating-a.rating||a.name.localeCompare(b.name));
@@ -5178,7 +5179,7 @@ function legacy53Season(y){
   const key=athlete45(y.year,p.school,p.id,raw);
   return {key,name:p.name,n:p.school,pos:p.pos,grade:raw[2],ovr:raw[3],pot:raw[5]??raw[3],gp:p.gp,pass:p.pass||0,rush:p.rush||0,rec:p.rec||0,td:p.td||0,tackles:p.tackles||0,sacks:p.sacks||0,defInt:p.defInt||0,mvp:honors[p.school+'|'+p.id]||0,title:Number(!!y.champions?.some(x=>x.name===p.school)),year:y.year}
  }).filter(Boolean);
- if(y.complete&&(y.year<S.year||!cupPending()))y.legacy53Season=out;
+ if(y.complete&&(y.year<S.year||!cupPending()))legacy53SeasonCache.set(y,out);
  return out
 }
 function legacy53Careers(through=S.year){
@@ -5214,12 +5215,13 @@ function legacy53Signing(y,generate=false){
  for(const p of Object.values(y.recruits48||{}))if(p.yr===12&&p.signed&&p.commit)rows.push({key:p.key,name:p.name,n:p.n,pos:p.pos,ovr:p.ovr,stars:p.stars,college:p.commit,tier:legacy53CollegeTier(p.commit),gp:p.games,pass:p.pass,rush:p.rush,rec:p.rec,td:p.td,tackles:p.tackles,year:y.year,source:'Recorded offer'});
  if(!generate)return rows; // old archives retain only their actual saved signing records
  const careers=legacy53Careers(y.year);
- for(const p of careers.filter(p=>p.last===y.year&&p.grade===12&&p.n!==own)){
+ const signedKeys=new Set(rows.map(p=>p.key));
+ for(const p of careers.filter(p=>p.last===y.year&&p.grade===12&&!signedKeys.has(p.key))){
   const r=random17('signing53|'+p.key+'|'+y.year),value=p.ovr*.8+p.pot*.2+Math.min(7,legacy53Score(p)/45);
   if(value<62||p.gp<5||r()>clamp((value-53)/40,.12,.95))continue;
-  const level=value>=90?5:value>=80?4:value>=74?3:value>=69?2:value>=65?1:0,choices=legacy53CollegeTiers[level];
+  const level=p.n===own?Math.min(3,value>=74?3:value>=69?2:value>=65?1:0):value>=90?5:value>=80?4:value>=74?3:value>=69?2:value>=65?1:0,choices=legacy53CollegeTiers[level];
   const college=choices[1][Math.floor(r()*choices[1].length)];
-  rows.push({key:p.key,name:p.name,n:p.n,pos:p.pos,ovr:p.ovr,stars:value>=95?5:value>=87?4:value>=78?3:value>=69?2:1,college,tier:choices[0],gp:p.gp,pass:p.pass,rush:p.rush,rec:p.rec,td:p.td,tackles:p.tackles,year:y.year,source:'Simulated CPU signing'})
+  rows.push({key:p.key,name:p.name,n:p.n,pos:p.pos,ovr:p.ovr,stars:value>=95?5:value>=87?4:value>=78?3:value>=69?2:1,college,tier:choices[0],gp:p.gp,pass:p.pass,rush:p.rush,rec:p.rec,td:p.td,tackles:p.tackles,year:y.year,source:p.n===own?'Simulated smaller-college signing':'Simulated CPU signing'})
  }
  y.signing53=rows;return rows
 }
@@ -5268,7 +5270,7 @@ function legacy53Timeline(n=null){
    if(g.winner===school){
     wins++;
     if([1,25,50,100,150,200,250,300,400,500].includes(wins))add(y.year,order42(g),'Win No. '+wins,school+' defeats '+opp+' '+pf+'–'+pa+' · '+when42(g));
-    if(pf>=70)add(y.year,order42(g),'Record-book performance',school+' defeats '+opp+' '+pf+'–'+pa+' · '+when42(g))
+    if(pf>=70)add(y.year,order42(g),'High-scoring performance',school+' defeats '+opp+' '+pf+'–'+pa+' · '+when42(g))
    }
   }
   if(y.champions?.some(x=>x.name===school)){titles++;add(y.year,2000,'State championship No. '+titles,school+' · '+(y.classes?.[school]||'Recorded class'))}
@@ -5307,7 +5309,7 @@ function legacy53ExpectHTML(){
 function legacy53SignHTML(){
  const years=years32(),y=years.find(z=>z.year===legacy53Year)||dynastyInit(),n=legacy53School||legacy53Own(y)||S.school,all=legacy53Signing(y),rows=all.filter(p=>legacy53Scope==='state'||p.n===n).sort((a,b)=>b.stars-a.stars||b.ovr-a.ovr||a.name.localeCompare(b.name));
  const signed=rows.length,tracked=!!y.signing53;
- return '<h2>College signing day · '+(y.year+1)+'</h2><div class="formgrid"><label>Graduating season'+select47(years.map(z=>[z.year,z.year]),y.year,'legacy53Year=+this.value;paintLegacy53()')+'</label><label>Scope'+select47([['school',n],['state','Statewide']],legacy53Scope,'legacy53Scope=this.value;paintLegacy53()')+'</label></div><div class="stats">'+stat(signed,'Signed')+stat(rows.filter(p=>p.tier==='FBS').length,'FBS')+stat(rows.filter(p=>p.tier==='FCS').length,'FCS')+'</div><p class="small muted">Fictional college commitments. Your players use existing college offers; CPU seniors use recorded production and ratings. '+(!tracked&&y.complete?'Only previously saved signings are available for this archive.':'')+'</p>'+
+ return '<h2>College signing day · '+(y.year+1)+'</h2><div class="formgrid"><label>Graduating season'+select47(years.map(z=>[z.year,z.year]),y.year,'legacy53Year=+this.value;paintLegacy53()')+'</label><label>Scope'+select47([['school',n],['state','Statewide']],legacy53Scope,'legacy53Scope=this.value;paintLegacy53()')+'</label></div><div class="stats">'+stat(signed,'Signed')+stat(rows.filter(p=>p.tier==='FBS').length,'FBS')+stat(rows.filter(p=>p.tier==='FCS').length,'FCS')+'</div><p class="small muted">Fictional college commitments. Existing college commitments are preserved; unsigned seniors and CPU players may receive simulated college placements based on recorded production and ratings. '+(!tracked&&y.complete?'Only previously saved signings are available for this archive.':'')+'</p>'+
  (!y.complete||y.year===S.year&&cupPending()?'<p>Signing day opens after the postseason.</p>':rows.map(p=>'<details class="rowcard"><summary><b>'+esc(p.name)+' · '+esc(p.pos)+'</b><br><small>'+esc(p.n)+' · '+p.ovr+' OVR · '+esc(p.college)+' · '+esc(p.tier)+'</small></summary><p>'+esc(legacy53Stats(p))+'</p><small>'+esc(p.source)+'</small></details>').join('')||'<p>No recorded signings for this selection.</p>')
 }
 function paintLegacy53(){
