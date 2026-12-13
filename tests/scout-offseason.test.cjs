@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
-const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(([,body])=>/boot45\(\);\s*$/.test(body));
 assert.equal(scripts.length, 1);
 const script = scripts[0][1].replace(/boot45\(\);\s*$/, '');
 const test = 
