@@ -4907,7 +4907,7 @@ function market52Base(p,n){
  if(p.priority==='Championship hunter')priority=(rate-50)*.30;
  if(p.priority==='Development focused'&&own)priority=(scoutSkill('development')-1)*2;
  if(p.priority==='Immediate contributor'&&own)priority=Math.max(0,group()[p.pos]-scoutProjectedDepth(p.pos))*3;
- return Math.max(8,(30+rate*.22+(local?42:0)+priority)*(1+b))
+ return Math.max(8,(30+rate*.22+(local?60:0)+priority)*(1+b))
 }
 function market52Meta(p,origin,r){
  const options=market52towns[origin]||[[origin+' area',...(geo50[origin]||geo50[S.school])]];
@@ -5011,7 +5011,7 @@ scoutAdvanceRecruit=function(auto=false){
  for(const p of order){
   const r=random17('sign52|'+S.year+'|'+p.id+'|'+a.week),eligible=p.teams.filter(n=>n===S.school?p.spent>0&&a.targets.includes(p.id)&&S.invited<a.limit:(signed[n]||0)<market52CpuCap(n));
   if(!eligible.length){if(a.week===4)p.status='uncommitted';continue}
-  const weights=eligible.map(n=>scoutInterest(a,p,n,false)),total=weights.reduce((s,v)=>s+v,0),lead=Math.max(...weights)/total;
+  const weights=eligible.map(n=>Math.pow(scoutInterest(a,p,n,false),1.25)),total=weights.reduce((s,v)=>s+v,0),lead=Math.max(...weights)/total;
   if(a.week<4&&r()>[0,.16,.32,.55][a.week]*(.65+lead*.6))continue;
   // A recruit who received no active interest may stay out of football; local ties are never a guaranteed signing.
   if(a.week===4&&p.spent===0&&eligible.every(n=>p.weights[n]<market52Base(p,n)+5)&&r()<.55){p.status='uncommitted';continue}
@@ -5032,13 +5032,13 @@ setTryoutLimit28=function(v){
  }
  S.settings.tryoutLimit28=n;refresh()
 };
-let market52Tab='recruits',market52Profile=null,market52ProfileTab='overview',market52Scope='near',market52Search='',market52Page=0;
+let market52Tab='recruits',market52Profile=null,market52ProfileTab='overview',market52Scope='near',market52Search='',market52Page=0,market52ReviewYear=null,market52ReviewClass='All';
 function market52Tabs(v){market52Tab=v;market52Profile=null;market52Page=0;render();const d=document.getElementById('scoutRecruitDialog');if(d)d.scrollTop=0}
 function market52Open(id){market52Profile=id;market52ProfileTab='overview';render();const d=document.getElementById('scoutRecruitDialog');if(d)d.scrollTop=0}
 function market52Back(){market52Profile=null;render();const d=document.getElementById('scoutRecruitDialog');if(d)d.scrollTop=0}
 function market52Change(){market52Page=0;render()}
 function market52Stars(p){return '★'.repeat(p.stars||1)+'☆'.repeat(5-(p.stars||1))}
-function market52Stats(a){return '<div class="market52stats"><div><small>Spots left</small><b>'+Math.max(0,a.limit-S.invited)+'</b></div><div><small>Prestige</small><b>'+S.prestige+'</b></div><div><small>Budget</small><b id="market52Budget">'+scoutRemaining(a)+'</b></div></div>'}
+function market52Stats(a){return '<div class="market52stats"><div><small>Spots left</small><b>'+Math.max(0,a.limit-S.invited)+'</b></div><div><small>Prestige</small><b>'+S.prestige+'</b></div><div><small>Budget</small><b id="market52Budget">'+(a.done?'—':scoutRemaining(a))+'</b></div></div>'}
 function market52Rows(a,items){
  return items.map(p=>'<button class="market52row '+(p.winner?p.winner===S.school?'won':'lost':'')+'" onclick="market52Open('+p.id+')"><span class="market52pos">'+esc(p.pos)+'</span><span><b>'+esc(p.name)+'</b><small><span class="market52stars">'+market52Stars(p)+'</span> · '+esc(p.pos)+' · '+(p.height?Math.floor(p.height/12)+"′"+p.height%12+"″ / "+p.weight:'')+(a.targets.includes(p.id)?' · ◎':'')+'</small><small>'+esc(p.winner?'Committed: '+p.winner:p.status==='uncommitted'?'Unsigned':p.hometown)+'</small></span><span><b>#'+p.rank+'</b><small>#'+p.posRank+' '+esc(p.pos)+'</small></span></button>').join('')
 }
@@ -5059,7 +5059,7 @@ function market52ProfileHTML(a,p){
 }
 function market52ClassTable(y){
  const rows={};for(const p of y.scoutFreshmen||[]){const r=rows[p.to]??={n:p.to,count:0,score:0};r.count++;r.score+=(p.stars||2)*10+p.pot*.25+p.ovr*.15}
- return Object.values(rows).sort((a,b)=>b.score-a.score||a.n.localeCompare(b.n)).map((r,i)=>'<div class="rowcard flex spread"><b>#'+(i+1)+' '+esc(r.n)+'</b><span>'+r.count+' commits · '+Math.round(r.score)+' pts</span></div>').join('')||'<p>No recorded commitments.</p>'
+ return Object.values(rows).filter(r=>market52ReviewClass==='All'||y.classes?.[r.n]===market52ReviewClass).sort((a,b)=>b.score-a.score||a.n.localeCompare(b.n)).map((r,i)=>'<div class="rowcard flex spread"><b>#'+(i+1)+' '+esc(r.n)+'</b><span>'+r.count+' commits · '+Math.round(r.score)+' pts</span></div>').join('')||'<p>No recorded commitments.</p>'
 }
 scoutRecruitPanel=function(){
  const a=scoutRecruitState(),p=a.list.find(x=>x.id===market52Profile),pending=scoutTransfers().scoutRequests.filter(x=>x.status==='pending').length;
@@ -5070,7 +5070,7 @@ scoutRecruitPanel=function(){
  let content='';
  if(market52Tab==='roster'){
   content=Object.keys(group()).map(pos=>'<div class="rowcard flex spread"><b>'+pos+'</b><span>Current depth: '+scoutDepth(pos)+' · Projected '+scoutProjectedDepth(pos)+' / '+group()[pos]+'</span></div>').join('');
- }else if(market52Tab==='schools'){content=market52ClassTable(archive17())}
+ }else if(market52Tab==='schools'){const years=years32().filter(y=>y.scoutFreshmen?.length),y=years.find(z=>z.year===market52ReviewYear)||archive17();content='<div class="formgrid"><label>Recruiting class'+select47(years.map(z=>[z.year,z.year]),y.year,'market52ReviewYear=+this.value;render()')+'</label><label>Classification'+select47(['All',...CLASSES].map(x=>[x,x]),market52ReviewClass,'market52ReviewClass=this.value;render()')+'</label></div>'+market52ClassTable(y)}
  else{
   const near=a.list.slice().sort((p,q)=>market52Distance(p,S.school)-market52Distance(q,S.school)||p.rank-q.rank).slice(0,market52near[S.class]||25);
   let items=market52Tab==='targets'?a.list.filter(p=>a.targets.includes(p.id)&&p.status==='open'):market52Tab==='commits'?a.list.filter(p=>p.winner===S.school||a.targets.includes(p.id)&&p.status!=='open'):market52Scope==='near'?near:a.list;
@@ -5090,8 +5090,9 @@ scoutRecruitPanel=function(){
 };
 const market52OpenOriginal=scoutOpenRecruiting;
 scoutOpenRecruiting=function(page='recruit'){
+ if(!preseason25()||menu34)return;
  const d=document.getElementById('scoutRecruitDialog');
- if(!d?.open){market52Tab=scoutRecruitState().done?'commits':'recruits';market52Profile=null;market52ProfileTab='overview';market52Page=0;market52Search='';scoutRecruitSort='rank';scoutRecruitPos='All'}
+ if(!d?.open){market52Tab=scoutRecruitState().done?'commits':'recruits';market52Profile=null;market52ProfileTab='overview';market52Page=0;market52Search='';scoutRecruitSort='rank';scoutRecruitPos='All';market52ReviewYear=S.year;market52ReviewClass='All'}
  return market52OpenOriginal(page)
 };
 const market52AdvanceButton=scoutAdvanceButton;
