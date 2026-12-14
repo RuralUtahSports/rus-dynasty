@@ -5437,16 +5437,16 @@ render=function(){
 const communityUrl54='https://pleggeciqvaoyxtuvczd.supabase.co/functions/v1/rus-dynasty-community';
 const communityKey54="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsZWdnZWNpcXZhb3l4dHV2Y3pkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY1MDE5NzQsImV4cCI6MjEwMjA3Nzk3NH0.ZlkWttQukn4raw7zyR5UX__FKG8C-26gvUHkzMdHoWY";
 const communityModes54={fully_coached:'Fully coached (play calls)',drive_mode:'Drive mode',hybrid:'Hybrid',simulated:'Fully simulated',unknown:'Unclassified / older game',mixed:'All game modes combined'};
-const communityMetrics54={game:{points:'Points scored',margin:'Margin of victory',yards:'Total offensive yards',pass_yards:'Team passing yards',rush_yards:'Team rushing yards',quarter_points:'Points in one quarter',comeback:'Largest comeback',upset:'Biggest rating upset',player_pass:'Individual passing yards',player_rush:'Individual rushing yards',player_rec:'Individual receiving yards',player_pass_td:'Individual passing TDs',player_td:'Individual total offensive TDs',player_tackles:'Individual tackles'},season:{wins:'Season wins',titles:'State titles',cup_titles:'Champions Cup titles'},career:{wins:'Career wins',titles:'Career state titles',seasons:'Completed seasons',cup_titles:'Career Champions Cup titles'},recruiting:{commits:'Freshman commitments'}};
+const communityMetrics54={game:{points:'Points scored',margin:'Margin of victory',yards:'Total offensive yards',pass_yards:'Team passing yards',rush_yards:'Team rushing yards',quarter_points:'Points in one quarter',comeback:'Largest comeback',upset:'Biggest rating upset',player_pass:'Individual passing yards',player_rush:'Individual rushing yards',player_rec:'Individual receiving yards',player_pass_td:'Individual passing TDs',player_rush_td:'Individual rushing TDs',player_rec_td:'Individual receiving TDs',player_td:'Individual total offensive TDs',player_tackles:'Individual tackles'},season:{wins:'Season wins',titles:'State titles',cup_titles:'Champions Cup titles'},career:{wins:'Career wins',titles:'Career state titles',seasons:'Completed seasons',cup_titles:'Career Champions Cup titles'},recruiting:{commits:'Freshman commitments'}};
 function communityStorage54(k,v){try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
 function communityOpt54(){return communityStorage54('rusDynastyCommunityAutoV1')==='yes'}
 function communityGA54(event,params={}){
  try{if(communityStorage54('rusDynastyAnalyticsConsentV2')==='yes'&&typeof window.gtag==='function')window.gtag('event',event,params)}catch(e){}
 }
 function communityUUID54(){if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,k=>{const v=Math.random()*16|0;return (k==='x'?v:(v&3)|8).toString(16)})}
-function communityState54(){if(!S)return null;return S.community54??={items:[],seen:{},bests:{},notice:''}}
+function communityState54(){if(!S)return null;const state=S.community54??={items:[],seen:{},bests:{},notice:''};state.careerKey??=communityUUID54();return state}
 function communitySafe54(fn){try{return fn()}catch(e){if(typeof console!=='undefined')console.warn('Optional Dynasty community feature:',e.message);return undefined}}
-function communityBase54(category,mode,season=S.year,school=S.school,cls=S.class){return {submission_id:communityUUID54(),category,school,opponent:null,classification:cls,difficulty:S.difficulty,mode,season,points_against:null,metrics:{}}}
+function communityBase54(category,mode,season=S.year,school=S.school,cls=S.class){return {submission_id:communityUUID54(),career_key:communityState54().careerKey,event_sequence:0,category,school,opponent:null,classification:cls,difficulty:S.difficulty,mode,season,points_against:null,metrics:{}}}
 function communityGameKey54(g,y){return [y.year,g.kind,g.week||0,g.stage||'',g.cupId||'',g.home,g.away].join('|')}
 function communityOwnGames54(y){return [...(y.official||[]),...cupResults16(y)].filter(g=>[g.home,g.away].includes(S.school)&&Number.isFinite(g.hs)&&Number.isFinite(g.as))}
 function communityMode54(m){
@@ -5458,10 +5458,11 @@ function communitySetMetric54(obj,k,v){if(Number.isFinite(v)&&v>=0)obj[k]=Math.m
 function communityGame54(y,g){
  const i=g.home===S.school?0:1,opp=i?g.home:g.away,pf=i?g.as:g.hs,pa=i?g.hs:g.as,recap=g.liveRecap41;
  const mode=recap?(recap.communityMode54||'unknown'):'simulated',r=communityBase54('game',mode,y.year,S.school,y.classes?.[S.school]||S.class),m=r.metrics;
- r.opponent=opp;r.points_against=pa;communitySetMetric54(m,'points',pf);if(pf>pa)communitySetMetric54(m,'margin',pf-pa);
+ r.opponent=opp;r.points_against=pa;r.event_sequence=order42(g);communitySetMetric54(m,'points',pf);if(pf>pa)communitySetMetric54(m,'margin',pf-pa);
  const box=g.box17?.[i];if(box?.length){const rows=gameRows20(y,g,i),t=teamTotals20(rows);communitySetMetric54(m,'yards',recap?.stats?.[i]?.yards??t.yards);communitySetMetric54(m,'pass_yards',t.pass);communitySetMetric54(m,'rush_yards',t.rush);
  for(const [metric,k] of Object.entries({player_pass:'pass',player_rush:'rush',player_rec:'rec',player_pass_td:'passTD',player_td:'td',player_tackles:'tackles'})){const values=rows.map(p=>p[k]).filter(Number.isFinite);if(values.length)communitySetMetric54(m,metric,Math.max(...values))}
  }else if(recap?.stats?.[i])communitySetMetric54(m,'yards',recap.stats[i].yards);
+ if(recap?.communityTD54?.[i]){const td=recap.communityTD54[i];communitySetMetric54(m,'player_rush_td',td.rush);communitySetMetric54(m,'player_rec_td',td.rec)}
  const q=recap?.quarters;if(q?.length)communitySetMetric54(m,'quarter_points',Math.max(...q.map(x=>i?x.as:x.hs)));
  if(pf>pa&&recap?.drives?.length)communitySetMetric54(m,'comeback',Math.max(0,...recap.drives.map(d=>i?d.hs-d.as:d.as-d.hs)));
  const ratings=g.pregame353;if(pf>pa&&ratings?.every(Number.isFinite)&&ratings[1-i]>ratings[i])communitySetMetric54(m,'upset',ratings[1-i]-ratings[i]);
@@ -5492,14 +5493,16 @@ function communityCapture54(before){
 }
 function communityBefore54(){return new Set(communityOwnGames54(archive17()).map(g=>communityGameKey54(g,archive17())))}
 const communityNew54=newCareer;
-newCareer=function(...args){const previous=S,result=communityNew54(...args);if(S&&S!==previous){communitySafe54(()=>{communityState54();communityGA54('career_started',{school_name:S.school,classification:S.class,difficulty:S.difficulty})})}return result};
+newCareer=function(...args){const previous=S,result=communityNew54(...args);if(S&&S!==previous){communitySafe54(()=>{communityState54();save();communityGA54('career_started',{school_name:S.school,classification:S.class,difficulty:S.difficulty})})}return result};
 const communityStart54=start43;
-start43=function(mode){const before=S?.living40?.live,result=communityStart54(mode),m=S?.living40?.live;if(!before&&m){m.community54={mode,manual:0,auto:0};save()}return result};
+start43=function(mode){const before=S?.living40?.live,result=communityStart54(mode),m=S?.living40?.live;if(!before&&m){m.community54={mode,manual:0,auto:0,playerTDs:[{},{}]};save()}return result};
 let communityActionDepth54=0;
 function communityWrapAction54(original){return function(choice,quiet=false){const m=S?.living40?.live,track=m?.community54,k=quiet?'auto':'manual',top=communityActionDepth54===0;communityActionDepth54++;if(top&&track)track[k]++;let ok;try{ok=original(choice,quiet);return ok}finally{communityActionDepth54--;if(top&&track&&!ok)track[k]--}}}
 snap43=communityWrapAction54(snap43);special43=communityWrapAction54(special43);
+const communityTrackSnap54=trackSnap44;
+trackSnap44=function(m,i,off,def,gain,incomplete,turnover,sacked,td){const track=m.community54?.playerTDs?.[i],rows=m.players44?.[i],before=track&&td&&rows?rows.map(p=>p.stats.td||0):null;const result=communityTrackSnap54(m,i,off,def,gain,incomplete,turnover,sacked,td);if(before)for(let j=0;j<rows.length;j++){const delta=(rows[j].stats.td||0)-before[j];if(delta>0){const count=track[rows[j].id]??={rush:0,rec:0};count[off.includes('run')?'rush':'rec']+=delta}}return result};
 const communityConsume54=consumeLive40;
-consumeLive40=function(g){const m=committing40,result=communityConsume54(g);if(result?.recap)result.recap.communityMode54=communityMode54(m);return result};
+consumeLive40=function(g){const m=committing40,result=communityConsume54(g);if(result?.recap){result.recap.communityMode54=communityMode54(m);if(m?.community54?.playerTDs)result.recap.communityTD54=m.community54.playerTDs.map(side=>({rush:Math.max(0,...Object.values(side).map(x=>x.rush)),rec:Math.max(0,...Object.values(side).map(x=>x.rec))}))}return result};
 const communityAdvance54=advance,communityCup54=cupAdvance,communityFinalize54=finalizeLive40;
 function communityAdvanceWrap54(fn){return function(...args){const interactive=!!committing40,before=!interactive&&S?.world?communitySafe54(communityBefore54):null;const result=fn(...args);if(before&&S)communitySafe54(()=>communityCapture54(before));return result}}
 advance=communityAdvanceWrap54(communityAdvance54);cupAdvance=communityAdvanceWrap54(communityCup54);
@@ -5509,7 +5512,7 @@ scoutAdvanceRecruit=function(...args){const a=preseason25()?scoutRecruitState():
 const communityShareLink54=launchShare54;
 launchShare54=function(){communityGA54('share_clicked',{share_type:'game_link'});return communityShareLink54()};
 function communityHeaders54(){return {apikey:communityKey54,Authorization:'Bearer '+communityKey54,'Content-Type':'application/json'}}
-function communityPayload54(r){const {submission_id,category,school,opponent,classification,difficulty,mode,season,points_against,metrics}=r;return {submission_id,category,school,opponent,classification,difficulty,mode,season,points_against,metrics}}
+function communityPayload54(r){const {submission_id,career_key,event_sequence,category,school,opponent,classification,difficulty,mode,season,points_against,metrics}=r;return {submission_id,career_key,event_sequence,category,school,opponent,classification,difficulty,mode,season,points_against,metrics}}
 const communityInflight54=new Set();
 async function communitySubmit54(r,owner=S,automatic=false){
  if(!r||r.status==='pending'||r.status==='duplicate'||communityInflight54.has(r.submission_id))return;
@@ -5517,7 +5520,7 @@ async function communitySubmit54(r,owner=S,automatic=false){
  communityInflight54.add(r.submission_id);let message='Submission failed; your record is saved locally. Retry manually.';
  try{const response=await fetch(communityUrl54,{method:'POST',headers:communityHeaders54(),body:JSON.stringify(communityPayload54(r))});const data=await response.json();if(!response.ok||!['pending','duplicate'].includes(data.status))throw Error(data.error||'Submission failed');r.status=data.status;message=data.status==='pending'?'Submitted for RUS review.':'Already submitted.';
  communityGA54('record_submitted',{record_type:r.category,school_name:r.school,classification:r.classification,game_mode:r.mode});
- }catch(e){r.status='local'}finally{communityInflight54.delete(r.submission_id);if(S===owner)communitySafe54(()=>save());const status=document.getElementById?.('communityStatus54');if(status)status.textContent=message}
+ }catch(e){r.status='local'}finally{communityInflight54.delete(r.submission_id);if(S===owner)communitySafe54(()=>save());if(S===owner&&communityPage54==='personal'&&document.getElementById?.('communityDialog54')?.open)communitySafe54(communityPaint54);const status=document.getElementById?.('communityStatus54');if(status)status.textContent=message}
 }
 let communityPage54='records',communityCategory54='game',communityMetric54='points',communityClass54='All',communityModeFilter54='fully_coached',communityDifficulty54='All',communityRequest54=0,communityShareIndex54=0;
 function communitySelect54(id,options,value,change){return '<select id="'+id+'" onchange="'+change+'">'+options.map(([k,label])=>'<option value="'+esc(k)+'" '+(k===value?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select>'}
@@ -5531,13 +5534,15 @@ function communityLocal54(){
  const bests=Object.values(state.bests).filter(b=>b.category===communityCategory54&&(communityClass54==='All'||b.classification===communityClass54)&&(communityModeFilter54==='All'||b.mode===communityModeFilter54)&&(communityDifficulty54==='All'||b.difficulty===communityDifficulty54)&&b.metric===communityMetric54).sort((a,b)=>b.value-a.value);
  return '<h3>Personal bests</h3>'+ (bests.length?bests.slice(0,25).map(b=>'<div class="rowcard flex spread"><span>'+esc(b.school)+' · '+b.season+'<br><small>'+esc(communityModes54[b.mode])+' · '+esc(b.difficulty)+'</small></span><b>'+b.value.toLocaleString()+'</b></div>').join(''):'<p>No qualifying records yet for these filters.</p>')+'<h3>Recent achievements</h3>'+state.items.slice(0,20).map((r,i)=>'<div class="rowcard"><b>'+esc(communityRecordLabel54(r))+'</b><p class="small muted">'+esc(communityModes54[r.mode])+' · '+esc(r.status==='local'?'Saved on this device':r.status==='pending'?'Pending RUS review':'Previously submitted')+'</p><div class="flex"><button onclick="communityShareIndex54='+i+';communityPage54=\'share\';communityPaint54()">Share</button><button '+(r.status!=='local'||r.mode==='unknown'?'disabled':'')+' onclick="communityConfirmSubmit54('+i+')">Submit to RUS</button></div></div>').join('')
 }
-function communityConfirmSubmit54(i){const r=S?.community54?.items[i];if(!r)return;const d=document.getElementById('communityDialog54');d.querySelector('#communityStatus54').innerHTML='<p>Send school, opponent, classification, difficulty, season, game mode and numeric results to RUS for review? No coach name or career file is sent.</p><button class="primary" onclick="communitySubmit54(S.community54.items['+i+'])">Confirm submission</button><button onclick="communityPaint54()">Cancel</button>'}
+function communityConfirmSubmit54(i){const r=S?.community54?.items[i];if(!r)return;const d=document.getElementById('communityDialog54');d.querySelector('#communityStatus54').innerHTML='<p>Send school, opponent, classification, difficulty, season, game mode and numeric results to RUS for review? Random record and career identifiers help prevent duplicates. No coach name or career file is sent.</p><button class="primary" onclick="communitySubmit54(S.community54.items['+i+'])">Confirm submission</button><button onclick="communityPaint54()">Cancel</button>'}
 function communityShareItems54(){
  if(!S)return [];
  const state=communityState54(),items=state.items.slice(0,100).map(r=>({title:({game:'GAME FINAL',season:'SEASON RECAP',career:'CAREER RECAP',recruiting:'RECRUITING CLASS'}[r.category]),school:r.school,year:r.season,subtitle:r.category==='game'?r.metrics.points+' – '+r.points_against+' vs '+r.opponent:communityModes54[r.mode],lines:Object.entries(r.metrics).slice(0,6).map(([k,v])=>[communityMetrics54[r.category][k]||k,String(v)]),shareType:r.category}));
  if(S.history?.length){for(const h of S.history.slice(0,20))items.push({title:'SEASON RECAP',school:h.school,year:h.year,subtitle:h.w+'–'+h.l+' · '+(h.exit||'Season complete'),lines:[['Wins',String(h.w)],['Losses',String(h.l)]],shareType:'season'})}
  items.push({title:'CAREER RECAP',school:S.school,year:S.year,subtitle:S.career.w+'–'+S.career.l+' career record',lines:[['Career wins',String(S.career.w)],['State titles',String(S.career.titles)],['Seasons',String(S.history.length)]],shareType:'career'});
+ for(const b of Object.values(state.bests).filter(b=>b.category==='game').sort((a,b)=>b.season-a.season).slice(0,60))items.push({title:'PERSONAL BEST',school:b.school,year:b.season,subtitle:communityMetrics54.game[b.metric],lines:[[communityMetrics54.game[b.metric],String(b.value)],['Mode',communityModes54[b.mode]],['Difficulty',b.difficulty]],shareType:'personal_best'});
  const hall=S.hall53;for(const h of Object.values(hall?.players||{}).slice(-10))items.push({title:'HALL OF FAME',school:h.n||S.school,year:h.inducted||S.year,subtitle:h.name,lines:[['Games',String(h.gp||0)],['Touchdowns',String(h.td||0)]],shareType:'hall_of_fame'});
+ for(const h of Object.values(hall?.coaches||{}).slice(-10))items.push({title:'COACH HALL OF FAME',school:h.schoolsEligible?.[0]||S.school,year:h.inducted||S.year,subtitle:h.key==='user'?'Your coach':h.name,lines:[['Career wins',String(h.w||0)],['State titles',String(h.titles||0)]],shareType:'hall_of_fame'});
  return items
 }
 function communityDraw54(item,canvas){
@@ -5545,8 +5550,8 @@ function communityDraw54(item,canvas){
  ctx.fillStyle='#f5f0e5';ctx.fillRect(0,0,w,h);ctx.fillStyle='#22231f';ctx.fillRect(0,0,w,300);ctx.fillStyle='#bd4b19';ctx.fillRect(0,300,w,18);ctx.fillRect(0,1210,w,140);
  function line(text,y,size,color='#22231f',weight=900){ctx.fillStyle=color;ctx.textAlign='center';let s=size;do{ctx.font=weight+' '+s+'px system-ui, sans-serif';if(ctx.measureText(String(text)).width<990)break;s-=2}while(s>22);ctx.fillText(String(text),w/2,y)}
  line('RURAL UTAH SPORTS',76,34,'#f4a06f',700);line('RUS DYNASTY',210,104,'#fff');line(item.title+' · '+item.year,393,44,'#bd4b19');line(item.school,484,72);line(item.subtitle,568,52);
- const rows=item.lines.slice(0,6);rows.forEach(([label,value],i)=>{const y=670+i*84;ctx.fillStyle=i%2?'#eee4d3':'#fffdf7';ctx.fillRect(76,y-55,928,74);ctx.textAlign='left';ctx.fillStyle='#22231f';ctx.font='700 31px system-ui';ctx.fillText(label,104,y);ctx.textAlign='right';ctx.font='900 42px system-ui';ctx.fillText(value,972,y)});
- line('PLAY FREE • RUS DYNASTY',1265,38,'#fff');line('ruralutahsports.github.io/rus-dynasty/',1311,27,'#fff',600);line('Unofficial fictional simulation • Community-reported',1180,24,'#716b60',600)
+ const rows=item.lines.slice(0,6);rows.forEach(([label,value],i)=>{const y=670+i*84;ctx.fillStyle=i%2?'#eee4d3':'#fffdf7';ctx.fillRect(76,y-55,928,74);ctx.textAlign='left';ctx.fillStyle='#22231f';ctx.font='700 31px system-ui';ctx.fillText(label,104,y);ctx.textAlign='right';let size=42;do{ctx.font='900 '+size+'px system-ui';if(ctx.measureText(value).width<420)break;size-=2}while(size>20);ctx.fillText(value,972,y)});
+ line('PLAY FREE • RUS DYNASTY',1265,38,'#fff');line('ruralutahsports.github.io/rus-dynasty/',1311,27,'#fff',600);line('Unofficial simulation • No school endorsement',1180,24,'#716b60',600)
 }
 function communitySharePreview54(){const items=communityShareItems54(),item=items[communityShareIndex54]||items[0],canvas=document.getElementById('communityCanvas54');if(item&&canvas)communityDraw54(item,canvas)}
 function communityShareChange54(i){communityShareIndex54=Number(i);communitySharePreview54()}
@@ -5574,7 +5579,7 @@ function communityPaint54(){
  }else if(communityPage54==='share'){
   const items=communityShareItems54();if(communityShareIndex54>=items.length)communityShareIndex54=0;
   body=items.length?'<p>Create an original RUS-branded result graphic. Nothing is submitted unless you choose Submit to RUS.</p><label>Achievement'+communitySelect54('comShare54',items.map((r,i)=>[String(i),r.title+' · '+r.school+' · '+r.year]),String(communityShareIndex54),'communityShareChange54(this.value)')+'</label><canvas id="communityCanvas54" style="display:block;width:100%;max-width:420px;height:auto;margin:12px auto;border:1px solid var(--line)"></canvas><div class="flex"><button class="primary" onclick="communityDownload54(false)">Download image</button><button onclick="communityDownload54(true)">Share image</button></div>':'<p>Load a career to share your accomplishments.</p>';
- }else body='<h3>Optional community submissions</h3><p>Automatic submission is off by default. If enabled, future completed games, seasons, recruiting classes and career milestones send only school, opponent, classification, difficulty, year, mode and numerical results, plus a random submission identifier. RUS reviews them before publishing. No coach name or save file is uploaded. Turning off stops future automatic submissions; it does not remove past submissions.</p><label><input type="checkbox" '+(communityOpt54()?'checked':'')+' onchange="communitySetAuto54(this.checked)"> Automatically submit future achievements</label><p>Separate optional Google Analytics settings control aggregated usage and gameplay events. Sharing images does not require either permission.</p>';
+ }else body='<h3>Optional community submissions</h3><p>Automatic submission is off by default. If enabled, future completed games, seasons, recruiting classes and career milestones send only school, opponent, classification, difficulty, year, mode and numerical results, plus random career and submission identifiers for deduplication. RUS reviews them before publishing. No coach name or save file is uploaded. Turning off stops future automatic submissions; it does not remove past submissions.</p><label><input type="checkbox" '+(communityOpt54()?'checked':'')+' onchange="communitySetAuto54(this.checked)"> Automatically submit future achievements</label><p>Separate optional Google Analytics settings control aggregated usage and gameplay events. Sharing images does not require either permission.</p>';
  d.innerHTML='<div class="flex spread"><h2>RUS Dynasty Community</h2><button onclick="this.closest(\'dialog\').close()">Close</button></div><div class="flex">'+button('records','Record book')+button('personal','My records')+button('share','Share')+button('settings','Privacy')+'</div><section class="panel">'+body+'<div id="communityStatus54" role="status"></div></section>';
  if(communityPage54==='records')void communityLoad54();if(communityPage54==='share')communitySharePreview54()
 }
