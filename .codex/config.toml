@@ -1,0 +1,4 @@
+# Project-scoped local Codex agent routing; no credentials, model pin, or permission overrides.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
